@@ -517,26 +517,28 @@ def hero(t, compact=False):
 
 
 # ───────────────────────────── link buttons ─────────────────────────────
-def link(t, label, sub, ic, primary):
+def link(t, label, sub, ic, primary, idx=0):
     Wd, Hd = round(GRID / 3, 2), 72
     doc = Doc(Wd, Hd, f"{label}: {sub}", f"{label}. {sub}.", t)
     b = [f'<g transform="translate(4 0)">{shadow(doc, 4, 6, Wd - 16, Hd - 16, 24)}']
     if primary:
         b.append(f'<rect x="4.5" y="4.5" width="{Wd - 17}" height="{Hd - 15}" rx="24.5" fill="{t["fill"]}" stroke="{t["fillLine"]}"/>')
-        doc.style(f"@keyframes shine{{0%,55%{{transform:translateX(-80px)}}85%,100%{{transform:translateX({Wd + 40}px)}}}}")
-        sg = doc.id("sh")
-        doc.defs.append(f'<linearGradient id="{sg}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
-                        f'<stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>')
-        cp = doc.id("lc")
-        doc.defs.append(f'<clipPath id="{cp}"><rect x="4" y="4" width="{Wd - 16}" height="{Hd - 14}" rx="25"/></clipPath>')
-        b.append(f'<g clip-path="url(#{cp})"><g style="animation:shine 6s {EASE} infinite"><rect x="0" y="0" width="60" height="{Hd}" '
-                 f'fill="url(#{sg})" fill-opacity="{.35 if t is THEMES["dark"] else 1}" transform="skewX(-20)"/></g></g>')
         fg, fg2 = t["onFill"], t["onFill"]
         b.append(f'<circle cx="30" cy="29" r="15" fill="{t["accent"]}" fill-opacity=".14"/>')
     else:
         b.append(f'<rect x="4.5" y="4.5" width="{Wd - 17}" height="{Hd - 15}" rx="24.5" fill="{t["panel"]}" stroke="{t["line2"]}"/>')
         fg, fg2 = t["text"], t["text3"]
         b.append(f'<circle cx="30" cy="29" r="15" fill="{t["raised"]}"/>')
+    # a soft sheen sweeps across; the three cards take turns
+    doc.style(f"@keyframes shine{{0%,62%{{transform:translateX(-80px)}}92%,100%{{transform:translateX({Wd + 40}px)}}}}")
+    sg, cp = doc.id("sh"), doc.id("lc")
+    sc = "#FFFFFF" if primary or t is THEMES["light"] else t["accent"]
+    so = (.35 if t is THEMES["dark"] else .9) if primary else (.7 if t is THEMES["light"] else .16)
+    doc.defs.append(f'<linearGradient id="{sg}" x1="0" x2="1"><stop offset="0" stop-color="{sc}" stop-opacity="0"/>'
+                    f'<stop offset=".5" stop-color="{sc}" stop-opacity="{so}"/><stop offset="1" stop-color="{sc}" stop-opacity="0"/></linearGradient>')
+    doc.defs.append(f'<clipPath id="{cp}"><rect x="4" y="4" width="{Wd - 16}" height="{Hd - 14}" rx="25"/></clipPath>')
+    b.append(f'<g clip-path="url(#{cp})"><g style="animation:shine 7.5s {EASE} {idx * 1.1:.1f}s infinite"><rect x="0" y="0" width="60" height="{Hd}" '
+             f'fill="url(#{sg})" transform="skewX(-20)"/></g></g>')
     b.append(icon(ic, 22, 21, 16, fg if primary else t["rose"], 1.8))
     b.append(doc.t_("bold", label, 14, 54, 26, fg))
     b.append(doc.t_("medium", sub, 11, 54, 41, fg2, attrs='opacity=".85"' if primary else ""))
@@ -565,14 +567,42 @@ def metrics(t):
         if i:
             b.append(f'<rect x="{8 + (Wd - 16) * i / 4:.0f}" y="40" width="1" height="{Hd - 90}" fill="{t["line"]}"/>')
         k = doc.id("rg")
-        doc.style(f"@keyframes {k}{{from{{stroke-dashoffset:{C:.1f}}}}}")
+        P, UP, DN = 10, 16, 88          # loop length (s); count-up ends / count-down starts (%)
+        dly = .2 + i * .18
+        tgt = C * (1 - v)
+        doc.style(f"@keyframes {k}{{0%{{stroke-dashoffset:{C:.1f}}}{UP}%,{DN}%{{stroke-dashoffset:{tgt:.1f}}}100%{{stroke-dashoffset:{C:.1f}}}}}")
         b.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{t["track"]}" stroke-width="7"/>')
         b.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{t[col]}" stroke-width="7" stroke-linecap="round" '
-                 f'stroke-dasharray="{C:.1f}" stroke-dashoffset="{C * (1 - v):.1f}" transform="rotate(-90 {cx} {cy})" '
-                 f'style="animation:{k} 1.8s {SOFT} backwards;animation-delay:{.2 + i * .18:.2f}s"/>')
+                 f'stroke-dasharray="{C:.1f}" stroke-dashoffset="{tgt:.1f}" transform="rotate(-90 {cx} {cy})" '
+                 f'style="animation:{k} {P}s {SOFT} {dly:.2f}s infinite"/>')
+        # a soft ring ripples out the moment each ring completes
+        hk = doc.id("hl")
+        doc.style(f"@keyframes {hk}{{0%,{UP - 1}%{{opacity:0;transform:scale(1)}}{UP}%{{opacity:.45;transform:scale(1)}}"
+                  f"{UP + 9}%,100%{{opacity:0;transform:scale(1.32)}}}}")
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{t[col]}" stroke-width="2" opacity="0" '
+                 f'style="transform-box:fill-box;transform-origin:center;animation:{hk} {P}s ease-out {dly:.2f}s infinite"/>')
         b.append(f'<g transform="translate({cx} {cy})"><g style="animation:spin {9 + i * 2}s linear infinite">'
                  f'<circle cx="{R}" cy="0" r="2.2" fill="{t["panel"]}" opacity=".9"/></g></g>')
-        b.append(doc.t_("heavy", num, fit("heavy", num, 22, 56), cx, cy + 8, t["text"], anchor="middle"))
+        fs = fit("heavy", num, 22, 56)
+        N = 8
+        suf = "%" if num.endswith("%") else ""
+        for j in range(N + 1):
+            if j == N:
+                lab = num
+                wins = [(UP, DN)]
+            else:
+                lab = f"{round(float(num.rstrip('%+')) * j / N)}{suf}"
+                wins = [(UP * j / N, UP * (j + 1) / N), (DN + (100 - DN) * (N - 1 - j) / N, DN + (100 - DN) * (N - j) / N)]
+            pts = {0.0: 0}
+            for a, z in wins:
+                pts[round(a, 2)] = 1
+                pts.setdefault(round(z, 2), 0)
+            pts[100.0] = pts.get(100.0, 0) if j else 1
+            ck = doc.id("cn")
+            doc.style(f"@keyframes {ck}{{" + "".join(f"{q:g}%{{opacity:{o}}}" for q, o in sorted(pts.items())) + "}")
+            base = "" if j == N else "opacity:0;"
+            b.append(f'<g style="{base}animation:{ck} {P}s steps(1,end) {dly:.2f}s infinite">'
+                     + doc.t_("heavy", lab, fs, cx, cy + 8, t["text"], anchor="middle") + "</g>")
         b.append(doc.t_("bold", l1, 13.5, cx, cy + 70, t["text"], anchor="middle"))
         b.append(doc.t_("body", l2, 11.5, cx, cy + 89, t["text3"], anchor="middle"))
     doc.body = b
@@ -601,6 +631,14 @@ def title(t, comp, comment):
     doc.style("@keyframes draw{from{transform:scaleX(0)}}")
     b.append(f'<rect x="{lx0:.0f}" y="23.5" width="{lx1 - lx0:.0f}" height="1.2" fill="{t["line2"]}" '
              f'style="transform-box:fill-box;transform-origin:left;animation:draw 1.4s {SOFT} backwards"/>')
+    gl = doc.id("gl")
+    gg = doc.id("gg")
+    doc.defs.append(f'<linearGradient id="{gg}" x1="0" x2="1"><stop offset="0" stop-color="{t["accent"]}" stop-opacity="0"/>'
+                    f'<stop offset=".5" stop-color="{t["accent"]}"/><stop offset="1" stop-color="{t["accent"]}" stop-opacity="0"/></linearGradient>')
+    doc.style(f"@keyframes {gl}{{0%{{opacity:0;transform:translateX(0)}}10%{{opacity:1}}55%{{opacity:1;transform:translateX({lx1 - lx0 - 90:.0f}px)}}"
+              f"65%,100%{{opacity:0;transform:translateX({lx1 - lx0 - 90:.0f}px)}}}}")
+    b.append(f'<rect x="{lx0:.0f}" y="23" width="90" height="2.2" rx="1.1" fill="url(#{gg})" '
+             f'style="opacity:0;animation:{gl} 5s {EASE} 1.6s infinite"/>')
     b.append(doc.t_("code", comment, 11.5, Wd - 8, 28, t["text3"], anchor="end"))
     doc.body = b
     return doc
@@ -673,8 +711,18 @@ def experience(t):
     doc.style("@keyframes draw{from{transform:scaleX(0)}}"
               "@keyframes rise{from{opacity:0;transform:translateY(10px)}}"
               "@keyframes dot{from{opacity:0;transform:scale(.2)}}")
+    sp = doc.id("sp")
+    doc.style(f"@keyframes {sp}{{0%,20%{{transform:translateX(0)}}25%,45%{{transform:translateX({cw:.1f}px)}}"
+              f"50%,70%{{transform:translateX({2 * cw:.1f}px)}}75%,95%{{transform:translateX({3 * cw:.1f}px)}}100%{{transform:translateX(0)}}}}")
+    b.append(f'<rect x="{x0 - 14}" y="20" width="{cw - 6:.1f}" height="{Hd - 52}" rx="16" fill="{t["fill"]}" fill-opacity=".7" '
+             f'style="animation:{sp} 14s {EASE} infinite"/>')
     b.append(f'<rect x="{x0}" y="{ly - .75}" width="{Wd - 2 * x0}" height="1.5" rx=".75" fill="{t["line2"]}" '
              f'style="transform-box:fill-box;transform-origin:left;animation:draw 1.6s {SOFT} .3s backwards"/>')
+    tv = doc.id("tv")
+    doc.style(f"@keyframes {tv}{{0%{{opacity:0;transform:translateX(0)}}8%{{opacity:1}}45%{{opacity:1;transform:translateX({-(Wd - 2 * x0 - 12):.0f}px)}}"
+              f"55%,100%{{opacity:0;transform:translateX({-(Wd - 2 * x0 - 12):.0f}px)}}}}")
+    b.append(f'<g style="opacity:0;animation:{tv} 6s {EASE} 2s infinite"><circle cx="{Wd - x0}" cy="{ly}" r="7" fill="{t["accent"]}" fill-opacity=".25"/>'
+             f'<circle cx="{Wd - x0}" cy="{ly}" r="3" fill="{t["accent"]}"/></g>')
     for i, (co, role, dates, chip, body) in enumerate(roles):
         x = x0 + i * cw
         dl = .45 + i * .22
@@ -720,9 +768,9 @@ def main():
         def w(rel, d):
             sizes[f"{name}/{rel}"] = write(f"{name}/{rel}", d)
         w("hero.svg", hero(t).pad(8, 8))
-        w("link-portfolio.svg", link(t, "View portfolio", "Projects & case studies", "globe", True))
-        w("link-email.svg", link(t, "Email me", "Let's talk", "mail", False))
-        w("link-resume.svg", link(t, "Resume", "View my CV", "doc", False))
+        w("link-portfolio.svg", link(t, "View portfolio", "Projects & case studies", "globe", True, 0))
+        w("link-email.svg", link(t, "Email me", "Let's talk", "mail", False, 1))
+        w("link-resume.svg", link(t, "Resume", "View my CV", "doc", False, 2))
         w("metrics.svg", metrics(t))
         w("experience.svg", experience(t))
         for key, comp, comment in (("about", "AboutMe", "// who I am"), ("experience", "Experience", "// where I've shipped"),
