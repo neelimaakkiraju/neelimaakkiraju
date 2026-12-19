@@ -117,12 +117,12 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=neelimaakkiraju&show_icons=true&count_private=true&hide_rank=true&hide=issues,contribs&hide_border=true&border_radius=20&bg_color=121829&title_color=818CF8&icon_color=38BDF8&text_color=BBC4DC&ring_color=2DD4BF">
-    <img src="https://github-readme-stats.vercel.app/api?username=neelimaakkiraju&show_icons=true&count_private=true&hide_rank=true&hide=issues,contribs&hide_border=true&border_radius=20&bg_color=FFFFFF&title_color=4F46E5&icon_color=0284C7&text_color=424A63&ring_color=0D9488" alt="Neelima's GitHub stats" height="165">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=neelimaakkiraju&show_icons=true&count_private=true&hide_rank=true&hide=issues,contribs&hide_border=true&border_radius=20&bg_color=141122&title_color=A78BFA&icon_color=A78BFA&text_color=C4BEDB&ring_color=A78BFA">
+    <img src="https://github-readme-stats.vercel.app/api?username=neelimaakkiraju&show_icons=true&count_private=true&hide_rank=true&hide=issues,contribs&hide_border=true&border_radius=20&bg_color=FFFFFF&title_color=7C3AED&icon_color=7C3AED&text_color=48425E&ring_color=7C3AED" alt="Neelima's GitHub stats" height="165">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=neelimaakkiraju&layout=compact&langs_count=6&hide=ejs,dockerfile&hide_border=true&border_radius=20&bg_color=121829&title_color=818CF8&icon_color=38BDF8&text_color=BBC4DC&ring_color=2DD4BF">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=neelimaakkiraju&layout=compact&langs_count=6&hide=ejs,dockerfile&hide_border=true&border_radius=20&bg_color=FFFFFF&title_color=4F46E5&icon_color=0284C7&text_color=424A63&ring_color=0D9488" alt="Most used languages" height="165">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=neelimaakkiraju&layout=compact&langs_count=6&hide=ejs,dockerfile&hide_border=true&border_radius=20&bg_color=141122&title_color=A78BFA&icon_color=A78BFA&text_color=C4BEDB&ring_color=A78BFA">
+    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=neelimaakkiraju&layout=compact&langs_count=6&hide=ejs,dockerfile&hide_border=true&border_radius=20&bg_color=FFFFFF&title_color=7C3AED&icon_color=7C3AED&text_color=48425E&ring_color=7C3AED" alt="Most used languages" height="165">
   </picture>
 </p>
 

@@ -41,23 +41,25 @@ FONTS = {
 # ───────────────────────────── palette: coral · rose · lilac ─────────────────────────────
 THEMES = {
     "light": dict(
-        canvas="#F5F7FF", panel="#FFFFFF", chrome="#F3F6FD", raised="#F0F4FC", line="#E3E8F4", line2="#CFD8EA",
-        text="#151A2D", text2="#424A63", text3="#5F6883",
-        coral="#4F46E5", rose="#0284C7", lilac="#0D9488", mint="#059669", mintText="#047857", accent="#4F46E5",
-        blobA="#C7D2FE", blobB="#BAE6FD", blobC="#CCFBF1", blobOp="0.9", shadow="#1E2A5A", shadowOp=0.05,
-        tint="#EEF2FF", tooltip="#151A2D", tooltipText="#FFFFFF", track="#E8EDF7",
+        canvas="#FAF8FF", panel="#FFFFFF", chrome="#F7F5FD", raised="#F4F1FC", line="#EAE5F5", line2="#D9D1EC",
+        text="#1A1530", text2="#48425E", text3="#686180",
+        coral="#7C3AED", rose="#7C3AED", lilac="#7C3AED", mint="#059669", mintText="#047857", accent="#7C3AED",
+        onAccent="#FFFFFF",
+        blobA="#EDE9FE", blobB="#F3E8FF", blobC="#EDE9FE", blobOp="0.9", shadow="#2A1B55", shadowOp=0.05,
+        tint="#F3EEFF", tooltip="#1A1530", tooltipText="#FFFFFF", track="#EEEAF7",
     ),
     "dark": dict(
-        canvas="#0B1020", panel="#121829", chrome="#161D31", raised="#1A2238", line="#222B45", line2="#313C5C",
-        text="#F1F5FF", text2="#BBC4DC", text3="#8E99B6",
-        coral="#818CF8", rose="#38BDF8", lilac="#2DD4BF", mint="#34D399", mintText="#34D399", accent="#818CF8",
-        blobA="#1E2A6B", blobB="#0C3B5A", blobC="#0B4A45", blobOp="0.6", shadow="#000000", shadowOp=0.25,
-        tint="#1A2240", tooltip="#F1F5FF", tooltipText="#121829", track="#222B45",
+        canvas="#0B0914", panel="#141122", chrome="#18142A", raised="#1C1730", line="#2A2440", line2="#3A3356",
+        text="#F5F3FF", text2="#C4BEDB", text3="#948DB0",
+        coral="#A78BFA", rose="#A78BFA", lilac="#A78BFA", mint="#34D399", mintText="#34D399", accent="#A78BFA",
+        onAccent="#160E2C",
+        blobA="#2A1B55", blobB="#2E1850", blobC="#2A1B55", blobOp="0.6", shadow="#000000", shadowOp=0.25,
+        tint="#1E1838", tooltip="#F5F3FF", tooltipText="#141122", track="#2A2440",
     ),
 }
 # The code editor is dark in both themes.
-ED = dict(bg="#111827", tab="#172036", gutter="#56617F", kw="#93C5FD", fn="#FDBA74", str="#86EFAC",
-          tag="#A5B4FC", attr="#FCD34D", punct="#94A3B8", plain="#E5EAF5", caret="#38BDF8")
+ED = dict(bg="#13111F", tab="#1A1729", gutter="#5F5880", kw="#C4B5FD", fn="#FDBA74", str="#86EFAC",
+          tag="#C4B5FD", attr="#FCD34D", punct="#9B94B5", plain="#ECE9F7", caret="#A78BFA")
 
 REDUCED = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 EASE = "cubic-bezier(.45,0,.2,1)"
@@ -282,7 +284,7 @@ def cursor(doc, label, color):
     return (f'<path d="M0 0L0 17.5L4.6 13.4L7.6 20.2L10.4 19L7.5 12.4L13.4 12.2Z" fill="{color}" stroke="#fff" '
             f'stroke-width="1.4" stroke-linejoin="round"/>'
             f'<rect x="12" y="18" width="{tw + 16:.0f}" height="20" rx="10" fill="{color}"/>'
-            + doc.t_("semi", label, 11, 20, 31.8, "#FFFFFF"))
+            + doc.t_("semi", label, 11, 20, 31.8, doc.t["onAccent"]))
 
 
 def dot_pulse(doc, cx, cy, r, color):
@@ -316,7 +318,7 @@ def btn(doc, x, y, w, h, label, primary, cls=""):
     t = doc.t
     if primary:
         b = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{h / 2}" fill="{grad(doc, x, 0, x + w, 0)}"/>'
-        col = "#FFFFFF"
+        col = t["onAccent"]
     else:
         b = f'<rect x="{x + .5}" y="{y + .5}" width="{w - 1}" height="{h - 1}" rx="{h / 2}" fill="{t["panel"]}" stroke="{t["line2"]}"/>'
         col = t["text"]
@@ -480,7 +482,7 @@ def hero(t, compact=False):
     b.append(f'<g class="sel"><rect x="{sx:.1f}" y="{sy:.1f}" width="{sw2:.1f}" height="{sh:.1f}" fill="{t["lilac"]}" fill-opacity=".06" '
              f'stroke="{t["lilac"]}" stroke-width="1.4"/>{hs}'
              f'<rect x="{sx + sw2 / 2 - dw / 2:.1f}" y="{sy + sh + 8:.1f}" width="{dw:.0f}" height="18" rx="5" fill="{t["lilac"]}"/>'
-             + doc.t_("codem", dim, 9.5, sx + sw2 / 2, sy + sh + 20.5, "#FFFFFF", anchor="middle") + "</g>")
+             + doc.t_("codem", dim, 9.5, sx + sw2 / 2, sy + sh + 20.5, t["onAccent"], anchor="middle") + "</g>")
     rest = (wx + ww - 110, wy + wh - 64)
     at_name = (sx + sw2 * 0.62, sy + sh * 0.55)
     at_btn = (px0 + 96, by + 24)
@@ -514,7 +516,7 @@ def link(t, label, sub, ic, primary):
         doc.defs.append(f'<clipPath id="{cp}"><rect x="4" y="4" width="{Wd - 8}" height="{Hd - 14}" rx="25"/></clipPath>')
         b.append(f'<g clip-path="url(#{cp})"><g style="animation:shine 6s {EASE} infinite"><rect x="0" y="0" width="60" height="{Hd}" '
                  f'fill="url(#{sg})" transform="skewX(-20)"/></g></g>')
-        fg, fg2 = "#FFFFFF", "#FFFFFF"
+        fg, fg2 = t["onAccent"], t["onAccent"]
         b.append(f'<circle cx="30" cy="29" r="15" fill="#FFFFFF" fill-opacity=".22"/>')
     else:
         b.append(f'<rect x="4.5" y="4.5" width="{Wd - 9}" height="{Hd - 15}" rx="24.5" fill="{t["panel"]}" stroke="{t["line2"]}"/>')
@@ -635,7 +637,7 @@ def project(t, kind, eyebrow, head, body, tags, metric):
             yy = sy + 14 + i * 26
             if i == 0:
                 b.append(f'<rect x="{sx + 8}" y="{yy - 4}" width="58" height="20" rx="6" fill="{grad(doc, sx + 8, 0, sx + 66, 0)}"/>')
-            b.append(doc.t_("semi", lab, 9, sx + 16, yy + 9.5, "#fff" if i == 0 else t["text2"]))
+            b.append(doc.t_("semi", lab, 9, sx + 16, yy + 9.5, t["onAccent"] if i == 0 else t["text2"]))
         kx = sx + 86
         for i, l in enumerate(("Pipeline", "Contacts", "Win rate")):
             bx = kx + i * 92
@@ -676,7 +678,7 @@ def project(t, kind, eyebrow, head, body, tags, metric):
         msg = "Memoize this: it re-runs on every render."
         b.append(f'<g style="animation:pop {D}s {SOFT} infinite"><rect x="{bx}" y="{byy}" width="{bw}" height="40" rx="10" fill="{t["panel"]}" stroke="{t["line2"]}"/>'
                  f'<rect x="{bx + 8}" y="{byy + 8}" width="24" height="24" rx="7" fill="{grad(doc, bx + 8, 0, bx + 32, 0)}"/>'
-                 + brand("claude", bx + 13, byy + 13, 14, "#FFFFFF")
+                 + brand("claude", bx + 13, byy + 13, 14, t["onAccent"])
                  + doc.t_("bold", "AI review", 9.5, bx + 40, byy + 18, t["text"])
                  + doc.t_("body", msg, fit("body", msg, 9.5, bw - 50), bx + 40, byy + 31, t["text2"]) + "</g>")
     b.append(f'<rect x="{mx + .5}" y="{my + .5}" width="{mw - 1}" height="{mh - 1}" rx="12" fill="none" stroke="{t["line"]}"/>')
@@ -795,7 +797,7 @@ def chat(t):
     b.append(ch)
     ax, ay = cx + 34, cy + 29
     b.append(f'<circle cx="{ax}" cy="{ay}" r="17" fill="{grad(doc, ax - 17, 0, ax + 17, 0)}"/>'
-             + doc.t_("heavy", "N", 15, ax, ay + 5.5, "#FFFFFF", anchor="middle"))
+             + doc.t_("heavy", "N", 15, ax, ay + 5.5, t["onAccent"], anchor="middle"))
     b.append(f'<circle cx="{ax + 12}" cy="{ay + 12}" r="5" fill="{t["mint"]}" stroke="{t["chrome"]}" stroke-width="2"/>')
     b.append(doc.t_("bold", "Neelima Akkiraju", 14, ax + 28, ay - 2, t["text"]))
     b.append(doc.t_("medium", "Online · usually replies within a day", 11, ax + 28, ay + 14, t["text3"]))
@@ -839,8 +841,8 @@ def chat(t):
     mw = W_("semi", mail, 12.5) + 60
     k = show(5.6, "m3")
     b.append(f'<g class="{k}"><rect x="{bx}" y="{y}" width="{mw:.0f}" height="38" rx="19" fill="{grad(doc, bx, 0, bx + mw, 0)}"/>'
-             + icon("mail", bx + 16, y + 10, 18, "#FFFFFF", 1.8)
-             + doc.t_("semi", mail, 12.5, bx + 42, y + 24, "#FFFFFF") + "</g>")
+             + icon("mail", bx + 16, y + 10, 18, t["onAccent"], 1.8)
+             + doc.t_("semi", mail, 12.5, bx + 42, y + 24, t["onAccent"]) + "</g>")
     doc.body = b
     return doc
 
