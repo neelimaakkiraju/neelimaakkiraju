@@ -606,129 +606,7 @@ def title(t, comp, comment):
     return doc
 
 
-# ───────────────────────────── project mockups ─────────────────────────────
-def project(t, kind, eyebrow, head, body, tags, metric):
-    Wd, Hd = GRID // 2, 322
-    doc = Doc(Wd, Hd, head, f"{eyebrow}. {head}. {body} {metric or ''} Built with {', '.join(tags)}.", t)
-    b = [shadow(doc, 8, 6, Wd - 16, Hd - 21, 22),
-         f'<rect x="8.5" y="6.5" width="{Wd - 17}" height="{Hd - 21}" rx="22" fill="{t["panel"]}" stroke="{t["line"]}"/>']
-    mx, my, mw, mh = 22, 20, Wd - 44, 146
-    cp = doc.id("pm")
-    doc.defs.append(f'<clipPath id="{cp}"><rect x="{mx}" y="{my}" width="{mw}" height="{mh}" rx="12"/></clipPath>')
-    b.append(f'<rect x="{mx}" y="{my}" width="{mw}" height="{mh}" rx="12" fill="{t["canvas"]}"/>')
-    b.append(f'<g clip-path="url(#{cp})"><rect x="{mx}" y="{my}" width="{mw}" height="24" fill="{t["chrome"]}"/></g>')
-    for i, c in enumerate(("#FF6B6B", "#FFC24B", "#3DD68C")):
-        b.append(f'<circle cx="{mx + 14 + i * 11}" cy="{my + 12}" r="3.4" fill="{c}"/>')
-    D = 7
-    if kind == "crm":
-        b.append(doc.t_("codem", "crm / pipeline", 8.5, mx + mw / 2, my + 15, t["text3"], anchor="middle"))
-        sx, sy = mx, my + 24
-        b.append(f'<g clip-path="url(#{cp})"><rect x="{sx}" y="{sy}" width="74" height="{mh - 24}" fill="{t["panel"]}"/>'
-                 f'<rect x="{sx + 73.5}" y="{sy}" width="1" height="{mh - 24}" fill="{t["line"]}"/></g>')
-        for i, lab in enumerate(("Pipeline", "Contacts", "Deals", "Reports")):
-            yy = sy + 14 + i * 26
-            if i == 0:
-                b.append(f'<rect x="{sx + 8}" y="{yy - 4}" width="58" height="20" rx="6" fill="{t["fill"]}"/>')
-            b.append(doc.t_("semi", lab, 9, sx + 16, yy + 9.5, t["onFill"] if i == 0 else t["text2"]))
-        kx = sx + 86
-        for i, l in enumerate(("Pipeline", "Contacts", "Win rate")):
-            bx = kx + i * 96
-            b.append(f'<rect x="{bx}" y="{sy + 10}" width="84" height="40" rx="8" fill="{t["panel"]}" stroke="{t["line"]}"/>')
-            b.append(f'<rect x="{bx + 10}" y="{sy + 19}" width="{38 + i * 6}" height="9" rx="4.5" fill="{t["line2"]}"/>')
-            b.append(doc.t_("medium", l, 8.5, bx + 10, sy + 42, t["text3"]))
-        doc.style("@keyframes grow{0%,8%{transform:scaleY(.08)}30%,86%{transform:scaleY(1)}96%,100%{transform:scaleY(.08)}}")
-        base = my + mh - 12
-        vals = [.35, .55, .42, .7, .62, .88, .76, .95]
-        for i, v in enumerate(vals):
-            bx = kx + 6 + i * 35
-            h = 48 * v
-            b.append(f'<rect x="{bx}" y="{base - h:.1f}" width="20" height="{h:.1f}" rx="5" '
-                     f'fill="{t["accent"]}" fill-opacity="{.55 + v * .45:.2f}" '
-                     f'style="transform-box:fill-box;transform-origin:bottom;animation:grow {D}s {SOFT} infinite;animation-delay:{i * .12:.2f}s"/>')
-        b.append(f'<rect x="{kx}" y="{base + .5}" width="{mw - 98}" height="1" fill="{t["line2"]}"/>')
-    elif kind == "live":
-        b.append(doc.t_("codem", "app / live chat · checkout", 8.5, mx + mw / 2, my + 15, t["text3"], anchor="middle"))
-        sy, sh = my + 24, mh - 24
-        cw = 210
-        b.append(f'<g clip-path="url(#{cp})"><rect x="{mx}" y="{sy}" width="{cw}" height="{sh}" fill="{t["panel"]}"/>'
-                 f'<rect x="{mx + cw - .5}" y="{sy}" width="1" height="{sh}" fill="{t["line"]}"/></g>')
-        b.append(f'<circle cx="{mx + 14}" cy="{sy + 14}" r="3.2" fill="{t["mint"]}"/>'
-                 + doc.t_("bold", "Live chat", 9.5, mx + 23, sy + 17.5, t["text"])
-                 + doc.t_("medium", "WebSocket", 8, mx + cw - 12, sy + 17, t["text3"], anchor="end"))
-        doc.style("@keyframes m1{0%,6%{opacity:0;transform:translateY(6px)}12%,90%{opacity:1;transform:none}97%,100%{opacity:0}}"
-                  "@keyframes m2{0%,26%{opacity:0;transform:translateY(6px)}32%,90%{opacity:1;transform:none}97%,100%{opacity:0}}"
-                  "@keyframes m3{0%,46%{opacity:0;transform:translateY(6px)}52%,90%{opacity:1;transform:none}97%,100%{opacity:0}}")
-        msgs = [("in", "Hi! Can I upgrade my plan?", "m1"), ("out", "Sure! Here's a secure link.", "m2"),
-                ("in", "Paid. That was quick!", "m3")]
-        for i, (who, txt, k) in enumerate(msgs):
-            tw = W_("medium", txt, 8.5) + 18
-            yy = sy + 30 + i * 28
-            bx = mx + 10 if who == "in" else mx + cw - 10 - tw
-            fill = t["raised"] if who == "in" else t["fill"]
-            col = t["text2"] if who == "in" else t["onFill"]
-            b.append(f'<g style="animation:{k} {D}s {SOFT} infinite"><rect x="{bx:.1f}" y="{yy}" width="{tw:.1f}" height="21" rx="10.5" fill="{fill}"/>'
-                     + doc.t_("medium", txt, 8.5, bx + 9, yy + 13.8, col) + "</g>")
-        px = mx + cw + 14
-        pw = mw - cw - 28
-        b.append(doc.t_("bold", "Checkout", 9.5, px, sy + 17.5, t["text"])
-                 + doc.t_("heavy", "$49.00", 17, px, sy + 42, t["text"])
-                 + f'<rect x="{px}" y="{sy + 52}" width="{pw}" height="22" rx="6" fill="{t["panel"]}" stroke="{t["line"]}"/>'
-                 + doc.t_("code", "•••• 4242", 8.5, px + 8, sy + 66.5, t["text2"])
-                 + doc.t_("medium", "12/28", 8, px + pw - 8, sy + 66, t["text3"], anchor="end"))
-        doc.style("@keyframes payA{0%,40%{opacity:1}46%,100%{opacity:0}}@keyframes payB{0%,40%{opacity:0}46%,92%{opacity:1}98%,100%{opacity:0}}")
-        by = sy + 82
-        b.append(f'<g style="animation:payA {D}s {EASE} infinite"><rect x="{px}" y="{by}" width="{pw}" height="24" rx="12" fill="{t["accent"]}"/>'
-                 + doc.t_("bold", "Pay $49", 9.5, px + pw / 2, by + 15.5, t["onAccent"], anchor="middle") + "</g>"
-                 + f'<g style="opacity:0;animation:payB {D}s {EASE} infinite"><rect x="{px}" y="{by}" width="{pw}" height="24" rx="12" fill="{t["mint"]}" fill-opacity=".16"/>'
-                 + icon("check", px + pw / 2 - 26, by + 5, 14, t["mintText"], 2.2)
-                 + doc.t_("bold", "Paid", 9.5, px + pw / 2 - 8, by + 15.5, t["mintText"]) + "</g>")
-    else:
-        b.append(doc.t_("codem", "cart.tsx · AI review", 8.5, mx + mw / 2, my + 15, t["text3"], anchor="middle"))
-        ex, ey = mx, my + 24
-        b.append(f'<g clip-path="url(#{cp})"><rect x="{ex}" y="{ey}" width="{mw}" height="{mh - 24}" fill="{ED["bg"]}"/></g>')
-        rows = [("const", "kw", "items = useSelector(s => s.cart)", "plain", None),
-                ("const", "kw", "total = items.reduce(sum, 0)", "plain", "del"),
-                ("const", "kw", "total = useMemo(() => ..., [items])", "plain", "add"),
-                ("return", "kw", "<Cart total={total} />", "tag", None)]
-        for i, (k1, c1, rest, c2, mark) in enumerate(rows):
-            yy = ey + 20 + i * 18
-            if mark:
-                col = "#F87171" if mark == "del" else "#34D399"
-                b.append(f'<rect x="{ex}" y="{yy - 13}" width="{mw}" height="19" fill="{col}" fill-opacity=".14"/>'
-                         f'<rect x="{ex}" y="{yy - 13}" width="2.5" height="19" fill="{col}"/>')
-                b.append(doc.t_("codeb", "-" if mark == "del" else "+", 10, ex + 8, yy, col))
-            b.append(doc.t_("code", f"{i + 12}", 9, ex + 30, yy, ED["gutter"], anchor="end"))
-            s, w = doc.text("code", k1, 10, ex + 38, yy, ED[c1])
-            b.append(s)
-            b.append(doc.t_("code", " " + rest, 10, ex + 38 + w, yy, ED[c2]))
-        doc.style("@keyframes pop{0%,25%{opacity:0;transform:translateY(8px) scale(.96)}32%,88%{opacity:1;transform:none}95%,100%{opacity:0}}")
-        bx, byy, bw = ex + 70, ey + 78, mw - 82
-        msg = "Memoize this: it re-runs on every render."
-        b.append(f'<g style="animation:pop {D}s {SOFT} infinite"><rect x="{bx}" y="{byy}" width="{bw}" height="40" rx="10" fill="{t["panel"]}" stroke="{t["line2"]}"/>'
-                 f'<rect x="{bx + 8}" y="{byy + 8}" width="24" height="24" rx="7" fill="{grad(doc, bx + 8, 0, bx + 32, 0)}"/>'
-                 + brand("claude", bx + 13, byy + 13, 14, t["onAccent"])
-                 + doc.t_("bold", "AI review", 9.5, bx + 40, byy + 18, t["text"])
-                 + doc.t_("body", msg, fit("body", msg, 9.5, bw - 50), bx + 40, byy + 31, t["text2"]) + "</g>")
-    b.append(f'<rect x="{mx + .5}" y="{my + .5}" width="{mw - 1}" height="{mh - 1}" rx="12" fill="none" stroke="{t["line"]}"/>')
-    ty = my + mh + 30
-    b.append(doc.t_("codeb", eyebrow, 9.5, 24, ty, t["rose"], ls=1.2))
-    b.append(doc.t_("heavy", head, 17, 24, ty + 25, t["text"]))
-    if metric:
-        mw2 = W_("bold", metric, 11) + 22
-        b.append(f'<rect x="{Wd - 24 - mw2:.0f}" y="{ty - 13}" width="{mw2:.0f}" height="22" rx="11" fill="{t["tint"]}"/>'
-                 + doc.t_("bold", metric, 11, Wd - 24 - mw2 / 2, ty + 2, t["lilac"], anchor="middle"))
-    for i, l in enumerate(wrap("body", body, 12, Wd - 48)[:2]):
-        b.append(doc.t_("body", l, 12, 24, ty + 47 + i * 18, t["text2"]))
-    x = 24
-    for tag in tags:
-        tw = W_("semi", tag, 10.5) + 20
-        b.append(f'<rect x="{x}" y="{Hd - 50}" width="{tw:.0f}" height="22" rx="11" fill="{t["raised"]}"/>'
-                 + doc.t_("semi", tag, 10.5, x + 10, Hd - 35, t["text2"]))
-        x += tw + 6
-    doc.body = b
-    return doc
-
-
+# ───────────────────────────── tech stack ─────────────────────────────
 def stack_all(t):
     """All six tool groups in one panel: 2 columns x 3 docks, icons magnify with a tooltip in turn."""
     Wd = GRID
@@ -816,69 +694,6 @@ def experience(t):
     return doc
 
 
-def chat(t):
-    Wd, Hd = 840, 306
-    doc = Doc(Wd, Hd, "Let's build something beautiful",
-              "A chat from Neelima: Looking for a frontend engineer who sweats every pixel and every millisecond? "
-              "Let's build something beautiful together. Email neelimaakkiraju2001@gmail.com", t)
-    b = [canvas(doc, Wd, Hd, blobs=[(0.1, 0.9, 0.5, "blobB", "bA"), (0.9, 0.1, 0.5, "blobA", "bB"), (0.5, 0.5, 0.35, "blobC", "bA")])]
-    cw, chh = 520, 258
-    cx, cy = Wd / 2 - cw / 2, 22
-    ch, cp = window_chrome(doc, cx, cy, cw, chh, 20, chrome_h=58, lights=False)
-    b.append(ch)
-    ax, ay = cx + 34, cy + 29
-    b.append(f'<circle cx="{ax}" cy="{ay}" r="17" fill="{t["fill"]}" stroke="{t["fillLine"]}"/>'
-             + doc.t_("heavy", "N", 15, ax, ay + 5.5, t["onFill"], anchor="middle"))
-    b.append(f'<circle cx="{ax + 12}" cy="{ay + 12}" r="5" fill="{t["mint"]}" stroke="{t["chrome"]}" stroke-width="2"/>')
-    b.append(doc.t_("bold", "Neelima Akkiraju", 14, ax + 28, ay - 2, t["text"]))
-    b.append(doc.t_("medium", "Online · usually replies within a day", 11, ax + 28, ay + 14, t["text3"]))
-    T = 14.0
-
-    def pct(s):
-        return f"{s / T * 100:.2f}%"
-
-    def show(at, cls):
-        doc.style(f"@keyframes {cls}{{0%,{pct(at)}{{opacity:0;transform:translateY(10px)}}{pct(at + .45)},{pct(T - .8)}{{opacity:1;transform:none}}"
-                  f"{pct(T - .3)},100%{{opacity:0;transform:none}}}}.{cls}{{animation:{cls} {T}s {SOFT} infinite}}")
-        return cls
-
-    def typing(at, until, x, y):
-        k = f"ty{int(at * 10)}"
-        doc.style(f"@keyframes {k}{{0%,{pct(at)}{{opacity:0}}{pct(at + .2)},{pct(until)}{{opacity:1}}{pct(until + .15)},100%{{opacity:0}}}}"
-                  "@keyframes bob{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}")
-        dots = "".join(f'<circle cx="{x + 18 + i * 11}" cy="{y + 17}" r="3.2" fill="{t["text3"]}" style="animation:bob 1s {EASE} infinite;'
-                       f'animation-delay:{i * .15}s"/>' for i in range(3))
-        return (f'<g style="opacity:0;animation:{k} {T}s linear infinite"><rect x="{x}" y="{y}" width="58" height="34" rx="17" '
-                f'fill="{t["raised"]}"/>{dots}</g>')
-
-    def bubble(x, y, lines, cls):
-        lw = max(W_("medium", l, 13) for l in lines) + 32
-        h = 22 + len(lines) * 19
-        r = (f'<g class="{cls}"><rect x="{x}" y="{y}" width="{lw:.0f}" height="{h}" rx="16" fill="{t["raised"]}"/>'
-             + "".join(doc.t_("medium", l, 13, x + 16, y + 25 + i * 19, t["text"]) for i, l in enumerate(lines)) + "</g>")
-        return r, h
-
-    bx = cx + 24
-    y = cy + 74
-    b.append(typing(0.4, 1.6, bx, y))
-    s, h = bubble(bx, y, ["Hi there! Looking for a frontend engineer", "who sweats every pixel and every millisecond?"], show(1.6, "m1"))
-    b.append(s)
-    y += h + 10
-    b.append(typing(3.0, 4.2, bx, y))
-    s, h = bubble(bx, y, ["Let's build something beautiful together."], show(4.2, "m2"))
-    b.append(s)
-    y += h + 14
-    mail = "neelimaakkiraju2001@gmail.com"
-    mw = W_("semi", mail, 12.5) + 60
-    k = show(5.6, "m3")
-    b.append(f'<g class="{k}"><rect x="{bx}" y="{y}" width="{mw:.0f}" height="38" rx="19" fill="{t["fill"]}" stroke="{t["fillLine"]}"/>'
-             + icon("mail", bx + 16, y + 10, 18, t["onFill"], 1.8)
-             + doc.t_("semi", mail, 12.5, bx + 42, y + 24, t["onFill"]) + "</g>")
-    doc.body = b
-    return doc
-
-
-# ───────────────────────────── build ─────────────────────────────
 DOCKS = [
     [("Frontend core", [("react", "React"), ("nextjs", "Next.js"), ("typescript", "TypeScript"), ("javascript", "JavaScript"),
                         ("html5", "HTML5"), ("css", "CSS3")]),
@@ -911,18 +726,9 @@ def main():
         w("metrics.svg", metrics(t))
         w("experience.svg", experience(t))
         for key, comp, comment in (("about", "AboutMe", "// who I am"), ("experience", "Experience", "// where I've shipped"),
-                                   ("projects", "Work", "// shipped to production"), ("stack", "Stack", "// tools I use")):
+                                   ("stack", "Stack", "// tools I use")):
             w(f"title-{key}.svg", title(t, comp, comment))
-        w("project-live.svg", project(t, "live", "EVTAAR · 2026 – NOW", "Real-time CRM & Payments",
-                                      "Production dashboards with a WebSocket live chat, Stripe checkout, Google sign-in "
-                                      "and PDF documents stored on AWS S3.",
-                                      ["React", "WebSockets", "Stripe", "AWS S3"], None))
-        w("project-crm.svg", project(t, "crm", "TECHENHANCE · 2025", "CRM Platform",
-                                     "A Next.js CRM with automated workflows, plus GraphQL and REST reporting and "
-                                     "filtering modules.",
-                                     ["Next.js", "TypeScript", "GraphQL", "Tailwind CSS"], "40% less manual tracking"))
         w("stack.svg", stack_all(t))
-        w("chat.svg", chat(t).pad(8, 8))
     from coder import coder
     for name, t in THEMES.items():
         sizes[f"{name}/coder.svg"] = write(f"{name}/coder.svg", coder(Doc, t, IC, dark=name == "dark").pad(0, 8))
