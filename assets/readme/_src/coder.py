@@ -4,8 +4,16 @@ Imported by build.py, which writes assets/readme/coder.svg. One self-contained f
 its own soft card, so it reads well on both light and dark GitHub themes.
 """
 
+PAL = {
+    "light": dict(bg1="#EEF1FF", bg2="#F1EDFF", bg3="#E5F6FA", b1="#C7D2FE", b2="#A5F3FC", b3="#DDD6FE", bo=0.9,
+                  edge="#DCE1FA", card="#FFFFFF", cardTop="#F3F5FF", ink="#2B2D5C", desk="#B9C2F8", desk2="#A5B0F2", steam="#A5B4FC", lap1="#E6EBFF", lap2="#C9D2FF", lapE="#A9B6FA", base="#97A4F4"),
+    "dark": dict(bg1="#0F1528", bg2="#121A33", bg3="#0D1F2C", b1="#2A3A8C", b2="#0E4F6B", b3="#2B2466", bo=0.55,
+                 edge="#26304D", card="#18213A", cardTop="#1E2844", ink="#E5EAF5", desk="#2C3766", desk2="#232C55", steam="#7C8CC9", lap1="#33407A", lap2="#252F5E", lapE="#4A5A9E", base="#3D4B8C"),
+}
 
-def coder(Doc, t, IC):
+
+def coder(Doc, t, IC, dark=False):
+    P = PAL["dark" if dark else "light"]
     W, H = 400, 320
     d = Doc(W, H, "Neelima coding",
             "Illustration of a girl with headphones and glasses happily coding on her laptop, "
@@ -35,29 +43,29 @@ def coder(Doc, t, IC):
         d.defs.append(f'<radialGradient id="{id_}"><stop offset="0" stop-color="{c}" stop-opacity="{op}"/>'
                       f'<stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>')
 
-    lg("cbg", 0, 0, 1, 1, [(0, "#EEF1FF"), (.55, "#F1EDFF"), (1, "#E5F6FA")])
+    lg("cbg", 0, 0, 1, 1, [(0, P["bg1"]), (.55, P["bg2"]), (1, P["bg3"])])
     lg("csw", 0, 0, 0, 1, [(0, "#8C9BFF"), (1, "#6366F1")])
-    lg("clp", 0, 0, 1, 1, [(0, "#E6EBFF"), (1, "#C9D2FF")])
+    lg("clp", 0, 0, 1, 1, [(0, P["lap1"]), (1, P["lap2"])])
     lg("clg", 0, 0, 1, 1, [(0, "#2DD4BF"), (1, "#6366F1")])
     lg("chr", 0, 0, 0, 1, [(0, "#34386E"), (1, "#24264F")])
-    rg("cb1", "#C7D2FE", .9)
-    rg("cb2", "#A5F3FC", .8)
-    rg("cb3", "#DDD6FE", .9)
+    rg("cb1", P["b1"], P["bo"])
+    rg("cb2", P["b2"], P["bo"])
+    rg("cb3", P["b3"], P["bo"])
     d.defs.append(f'<clipPath id="ccl"><rect width="{W}" height="{H}" rx="26"/></clipPath>')
 
     b = [f'<g clip-path="url(#ccl)"><rect width="{W}" height="{H}" fill="url(#cbg)"/>'
          '<g class="bA"><circle cx="60" cy="50" r="130" fill="url(#cb1)"/></g>'
          '<g class="bB"><circle cx="370" cy="110" r="120" fill="url(#cb2)"/></g>'
          '<g class="bA"><circle cx="280" cy="340" r="150" fill="url(#cb3)"/></g></g>',
-         f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="26" fill="none" stroke="#DCE1FA"/>']
+         f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="26" fill="none" stroke="{P["edge"]}"/>']
     d.style("@keyframes bA{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,16px)}}"
             "@keyframes bB{0%,100%{transform:translate(0,0)}50%{transform:translate(-26px,-12px)}}"
             f".bA{{animation:bA 18s {ease} infinite}}.bB{{animation:bB 22s {ease} infinite}}")
 
     # floating code card
     bars = [(70, "#818CF8"), (50, "#2DD4BF"), (84, "#38BDF8"), (40, "#A78BFA")]
-    card = ['<rect x="26" y="34" width="120" height="88" rx="12" fill="#FFFFFF" fill-opacity=".92" stroke="#DCE1FA"/>',
-            '<rect x="26" y="34" width="120" height="20" rx="12" fill="#F3F5FF"/><rect x="26" y="46" width="120" height="8" fill="#F3F5FF"/>']
+    card = [f'<rect x="26" y="34" width="120" height="88" rx="12" fill="{P["card"]}" fill-opacity=".92" stroke="{P["edge"]}"/>',
+            f'<rect x="26" y="34" width="120" height="20" rx="12" fill="{P["cardTop"]}"/><rect x="26" y="46" width="120" height="8" fill="{P["cardTop"]}"/>']
     for i, c in enumerate(("#FF8FA3", "#FFD166", "#5EEAD4")):
         card.append(f'<circle cx="{38 + i * 9}" cy="44" r="2.8" fill="{c}"/>')
     for i, (w, c) in enumerate(bars):
@@ -66,13 +74,13 @@ def coder(Doc, t, IC):
     b.append(f'<g style="animation:float 6s {ease} infinite">{"".join(card)}</g>')
 
     # "</>" chip and build toast
-    chip = ('<rect x="286" y="30" width="76" height="32" rx="16" fill="#FFFFFF" fill-opacity=".95" stroke="#DCE1FA"/>'
+    chip = (f'<rect x="286" y="30" width="76" height="32" rx="16" fill="{P["card"]}" fill-opacity=".95" stroke="{P["edge"]}"/>'
             + d.t_("codeb", "</>", 14, 324, 51.5, "#6366F1", anchor="middle"))
     b.append(f'<g style="animation:float 5s {ease} infinite;animation-delay:-1.5s">{chip}</g>')
-    toast = ('<rect x="20" y="146" width="118" height="30" rx="15" fill="#FFFFFF" fill-opacity=".95" stroke="#DCE1FA"/>'
+    toast = (f'<rect x="20" y="146" width="118" height="30" rx="15" fill="{P["card"]}" fill-opacity=".95" stroke="{P["edge"]}"/>'
              '<circle cx="37" cy="161" r="8" fill="#14B8A6"/>'
              '<path d="M33.5 161l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
-             + d.t_("semi", "Build passed", 10.5, 51, 164.8, "#2B2D5C"))
+             + d.t_("semi", "Build passed", 10.5, 51, 164.8, P["ink"]))
     b.append(f'<g style="animation:float 7s {ease} infinite;animation-delay:-3s">{toast}</g>')
     # sparkles
     for i, (x, y, s) in enumerate(((176, 40, 12), (252, 76, 9), (346, 150, 11), (120, 200, 8))):
@@ -81,8 +89,8 @@ def coder(Doc, t, IC):
                  f'animation:twk {2.4 + i * .5}s {ease} infinite;animation-delay:{i * .6}s"/></g>')
 
     # desk
-    b.append('<rect x="16" y="262" width="368" height="12" rx="6" fill="#B9C2F8"/>'
-             '<rect x="16" y="268" width="368" height="6" rx="3" fill="#A5B0F2"/>')
+    b.append(f'<rect x="16" y="262" width="368" height="12" rx="6" fill="{P["desk"]}"/>'
+             f'<rect x="16" y="268" width="368" height="6" rx="3" fill="{P["desk2"]}"/>')
 
     # plant
     leaves = ''.join(f'<ellipse cx="{77 + dx}" cy="{214 + dy}" rx="7" ry="17" fill="{c}" transform="rotate({r} {77 + dx} {230})"/>'
@@ -92,7 +100,7 @@ def coder(Doc, t, IC):
 
     # mug + steam
     for i, x in enumerate((306, 315, 324)):
-        b.append(f'<path d="M{x} 222c-4-5 4-8 0-14" fill="none" stroke="#A5B4FC" stroke-width="2.2" stroke-linecap="round" '
+        b.append(f'<path d="M{x} 222c-4-5 4-8 0-14" fill="none" stroke="{P["steam"]}" stroke-width="2.2" stroke-linecap="round" '
                  f'style="opacity:0;animation:steam 2.8s ease-out infinite;animation-delay:{i * .9}s"/>')
     b.append('<path d="M331 234h5a7 7 0 0 1 0 14h-5" fill="none" stroke="#5EEAD4" stroke-width="3.5"/>'
              '<rect x="300" y="226" width="32" height="36" rx="7" fill="#99F6E4"/>'
@@ -130,9 +138,9 @@ def coder(Doc, t, IC):
     b.append('<g style="animation:tapR .9s ease-in-out infinite"><ellipse cx="274" cy="255" rx="11" ry="7" fill="#F3C3A7"/>'
              '<path d="M282 244C274 238 260 238 254 246L262 256C266 250 274 249 280 252Z" fill="#6D72F0"/></g>')
     # laptop (seen from behind)
-    b.append('<rect x="132" y="176" width="136" height="82" rx="9" fill="url(#clp)" stroke="#A9B6FA"/>'
+    b.append(f'<rect x="132" y="176" width="136" height="82" rx="9" fill="url(#clp)" stroke="{P["lapE"]}"/>'
              f'<g transform="translate(188 205) scale(1)"><path d="{IC["spark"]}" fill="url(#clg)" '
              'style="animation:logo 2.4s ease-in-out infinite"/></g>'
-             '<rect x="114" y="255" width="172" height="9" rx="4.5" fill="#97A4F4"/>')
+             f'<rect x="114" y="255" width="172" height="9" rx="4.5" fill="{P["base"]}"/>')
     d.body = b
     return d

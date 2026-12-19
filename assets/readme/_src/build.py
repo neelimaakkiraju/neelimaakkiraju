@@ -41,23 +41,23 @@ FONTS = {
 # ───────────────────────────── palette: coral · rose · lilac ─────────────────────────────
 THEMES = {
     "light": dict(
-        canvas="#FFF8F6", panel="#FFFFFF", chrome="#F7F3FA", raised="#F4EFFA", line="#EDE6F3", line2="#DCD3E8",
-        text="#1D1A2C", text2="#4B4662", text3="#6D6787",
-        coral="#F26B4F", rose="#E0457B", lilac="#7C5CFF", mint="#0E9F6E", mintText="#047857",
-        blobA="#FFC9B8", blobB="#E9D5FF", blobC="#FBCFE8", blobOp="0.85", shadow="#4B2A6B", shadowOp=0.05,
-        tint="#F6F0FF", tooltip="#1D1A2C", tooltipText="#FFFFFF", track="#EFE9F6",
+        canvas="#F5F7FF", panel="#FFFFFF", chrome="#F3F6FD", raised="#F0F4FC", line="#E3E8F4", line2="#CFD8EA",
+        text="#151A2D", text2="#424A63", text3="#5F6883",
+        coral="#4F46E5", rose="#0284C7", lilac="#0D9488", mint="#059669", mintText="#047857", accent="#4F46E5",
+        blobA="#C7D2FE", blobB="#BAE6FD", blobC="#CCFBF1", blobOp="0.9", shadow="#1E2A5A", shadowOp=0.05,
+        tint="#EEF2FF", tooltip="#151A2D", tooltipText="#FFFFFF", track="#E8EDF7",
     ),
     "dark": dict(
-        canvas="#0F0D16", panel="#17141F", chrome="#1D1928", raised="#221E2F", line="#2A2539", line2="#3A3450",
-        text="#F6F3FF", text2="#C5BFD9", text3="#9D96B5",
-        coral="#FF8A6B", rose="#F472A6", lilac="#A78BFA", mint="#34D399", mintText="#34D399",
-        blobA="#7A2E3B", blobB="#3B2A78", blobC="#6B1F4E", blobOp="0.55", shadow="#000000", shadowOp=0.22,
-        tint="#231D33", tooltip="#F6F3FF", tooltipText="#17141F", track="#2A2539",
+        canvas="#0B1020", panel="#121829", chrome="#161D31", raised="#1A2238", line="#222B45", line2="#313C5C",
+        text="#F1F5FF", text2="#BBC4DC", text3="#8E99B6",
+        coral="#818CF8", rose="#38BDF8", lilac="#2DD4BF", mint="#34D399", mintText="#34D399", accent="#818CF8",
+        blobA="#1E2A6B", blobB="#0C3B5A", blobC="#0B4A45", blobOp="0.6", shadow="#000000", shadowOp=0.25,
+        tint="#1A2240", tooltip="#F1F5FF", tooltipText="#121829", track="#222B45",
     ),
 }
 # The code editor is dark in both themes.
-ED = dict(bg="#16131F", tab="#1E1A2A", gutter="#5C5675", kw="#F472A6", fn="#FFB38A", str="#9BE7C4",
-          tag="#B9A4FF", attr="#FFD58A", punct="#9A93B4", plain="#ECE8F7", caret="#FF8A6B")
+ED = dict(bg="#111827", tab="#172036", gutter="#56617F", kw="#93C5FD", fn="#FDBA74", str="#86EFAC",
+          tag="#A5B4FC", attr="#FCD34D", punct="#94A3B8", plain="#E5EAF5", caret="#38BDF8")
 
 REDUCED = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 EASE = "cubic-bezier(.45,0,.2,1)"
@@ -494,7 +494,7 @@ def hero(t, compact=False):
     doc.style(f"@keyframes rip{{0%,{pct(13.0)}{{transform:scale(.2);opacity:0}}{pct(13.1)}{{opacity:.5}}{pct(13.9)},100%{{transform:scale(1.8);opacity:0}}}}")
     b.append(f'<circle cx="{at_btn[0]}" cy="{at_btn[1]}" r="16" fill="{t["lilac"]}" style="opacity:0;transform-box:fill-box;'
              f'transform-origin:center;animation:rip {T}s ease-out infinite"/>')
-    b.append(f'<g class="cur">{cursor(doc, "neelima", t["lilac"])}</g>')
+    b.append(f'<g class="cur">{cursor(doc, "neelima", t["accent"])}</g>')
     doc.body = b
     return doc
 
@@ -587,70 +587,38 @@ def ruler(t):
 
 # ───────────────────────────── section titles ─────────────────────────────
 def title(t, comp, comment):
-    Wd, Hd = 840, 64
+    Wd, Hd = 840, 46
     doc = Doc(Wd, Hd, comp, f"Section: {comp}. {comment}", t)
     b = []
     x = 4
-    s, w = doc.text("codeb", "<", 24, x, 40, t["text3"])
+    s, w = doc.text("codeb", "<", 21, x, 30, t["text3"])
     b.append(s)
     x += w + 1
-    s, w = doc.text("codeb", comp, 24, x, 40, "GRAD")
+    s, w = doc.text("codeb", comp, 21, x, 30, "GRAD")
     b.append(s)
-    x += w + 8
-    s, w = doc.text("codeb", "/>", 24, x, 40, t["text3"])
+    x += w + 7
+    s, w = doc.text("codeb", "/>", 21, x, 30, t["text3"])
     b.append(s)
     x += w + 6
     doc.style("@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}")
-    b.append(f'<rect x="{x:.1f}" y="20" width="2.4" height="26" rx="1" fill="{t["coral"]}" style="animation:blink 1.1s steps(1) infinite"/>')
-    cw = W_("code", comment, 12)
+    b.append(f'<rect x="{x:.1f}" y="12" width="2.2" height="23" rx="1" fill="{t["rose"]}" style="animation:blink 1.1s steps(1) infinite"/>')
+    cw = W_("code", comment, 11.5)
     lx0, lx1 = x + 22, Wd - cw - 22
     doc.style("@keyframes draw{from{transform:scaleX(0)}}")
-    b.append(f'<rect x="{lx0:.0f}" y="33" width="{lx1 - lx0:.0f}" height="1.2" fill="{grad(doc, lx0, 0, lx1, 0, [t["line2"], t["rose"], t["line2"]])}" '
+    b.append(f'<rect x="{lx0:.0f}" y="23.5" width="{lx1 - lx0:.0f}" height="1.2" fill="{grad(doc, lx0, 0, lx1, 0, [t["line2"], t["rose"], t["line2"]])}" '
              f'style="transform-box:fill-box;transform-origin:left;animation:draw 1.4s {SOFT} backwards"/>')
-    b.append(doc.t_("code", comment, 12, Wd - 4, 37.5, t["text3"], anchor="end"))
-    doc.body = b
-    return doc
-
-
-# ───────────────────────────── craft cards (design-tool frames) ─────────────────────────────
-def craft(t, idx, frame, head, body, ic):
-    Wd, Hd = 408, 178
-    doc = Doc(Wd, Hd, head, f"{head}. {body}", t)
-    b = [icon("frame", 10, 6, 12, t["text3"], 1.5), doc.t_("medium", f"Frame · {frame}", 11, 28, 16, t["text3"])]
-    cx, cy, cw, chh = 10, 26, Wd - 20, Hd - 46
-    b.append(shadow(doc, cx, cy, cw, chh, 18))
-    b.append(f'<rect x="{cx}" y="{cy}" width="{cw}" height="{chh}" rx="18" fill="{t["panel"]}" stroke="{t["line"]}"/>')
-    ix, iy = cx + 24, cy + 24
-    b.append(f'<rect x="{ix}" y="{iy}" width="46" height="46" rx="14" fill="{t["tint"]}"/>')
-    b.append(icon(ic, ix + 11, iy + 11, 24, grad(doc, 0, 0, 24, 24), 1.9))
-    b.append(doc.t_("bold", head, 15.5, ix + 64, iy + 19, t["text"]))
-    for i, l in enumerate(wrap("body", body, 12.5, cw - 112)[:3]):
-        b.append(doc.t_("body", l, 12.5, ix + 64, iy + 42 + i * 19, t["text2"]))
-    D = 10
-    doc.style(f"@keyframes spec{{0%,38%{{opacity:0}}44%,78%{{opacity:1}}84%,100%{{opacity:0}}}}"
-              f".spec{{animation:spec {D}s {EASE} infinite;opacity:0}}")
-    red = t["rose"]
-    sp = [f'<rect x="{cx - 1}" y="{cy - 1}" width="{cw + 2}" height="{chh + 2}" rx="19" fill="none" stroke="{t["lilac"]}" stroke-width="1.4"/>']
-    for hx, hy in ((cx - 1, cy - 1), (cx + cw + 1, cy - 1), (cx - 1, cy + chh + 1), (cx + cw + 1, cy + chh + 1)):
-        sp.append(f'<rect x="{hx - 3.5}" y="{hy - 3.5}" width="7" height="7" rx="1.5" fill="#fff" stroke="{t["lilac"]}" stroke-width="1.4"/>')
-    sp.append(f'<path d="M{cx + 2} {iy + 23}H{ix - 2}M{cx + 2} {iy + 19}v8M{ix - 2} {iy + 19}v8" stroke="{red}" stroke-width="1.2"/>')
-    sp.append(f'<rect x="{cx + 4}" y="{iy + 28}" width="17" height="13" rx="3" fill="{red}"/>' + doc.t_("codem", "24", 8.5, cx + 12.5, iy + 37.5, "#fff", anchor="middle"))
-    sp.append(f'<path d="M{ix + 23} {cy + 2}V{iy - 2}M{ix + 19} {cy + 2}h8M{ix + 19} {iy - 2}h8" stroke="{red}" stroke-width="1.2"/>')
-    sp.append(f'<rect x="{ix + 28}" y="{cy + 5}" width="17" height="13" rx="3" fill="{red}"/>' + doc.t_("codem", "24", 8.5, ix + 36.5, cy + 14.5, "#fff", anchor="middle"))
-    sp.append(f'<path d="M{ix + 48} {iy + 23}H{ix + 62}M{ix + 48} {iy + 19}v8M{ix + 62} {iy + 19}v8" stroke="{red}" stroke-width="1.2"/>')
-    sp.append(f'<rect x="{ix + 46.5}" y="{iy + 28}" width="17" height="13" rx="3" fill="{red}"/>' + doc.t_("codem", "16", 8.5, ix + 55, iy + 37.5, "#fff", anchor="middle"))
-    b.append(f'<g class="spec" style="animation-delay:{idx * 2.5}s">{"".join(sp)}</g>')
+    b.append(doc.t_("code", comment, 11.5, Wd - 4, 28, t["text3"], anchor="end"))
     doc.body = b
     return doc
 
 
 # ───────────────────────────── project mockups ─────────────────────────────
 def project(t, kind, eyebrow, head, body, tags, metric):
-    Wd, Hd = 408, 352
+    Wd, Hd = 408, 322
     doc = Doc(Wd, Hd, head, f"{eyebrow}. {head}. {body} {metric or ''} Built with {', '.join(tags)}.", t)
     b = [shadow(doc, 8, 6, Wd - 16, Hd - 21, 22),
          f'<rect x="8.5" y="6.5" width="{Wd - 17}" height="{Hd - 21}" rx="22" fill="{t["panel"]}" stroke="{t["line"]}"/>']
-    mx, my, mw, mh = 22, 20, Wd - 44, 168
+    mx, my, mw, mh = 22, 20, Wd - 44, 146
     cp = doc.id("pm")
     doc.defs.append(f'<clipPath id="{cp}"><rect x="{mx}" y="{my}" width="{mw}" height="{mh}" rx="12"/></clipPath>')
     b.append(f'<rect x="{mx}" y="{my}" width="{mw}" height="{mh}" rx="12" fill="{t["canvas"]}"/>')
@@ -679,9 +647,9 @@ def project(t, kind, eyebrow, head, body, tags, metric):
         vals = [.35, .55, .42, .7, .62, .88, .76, .95]
         for i, v in enumerate(vals):
             bx = kx + 4 + i * 33
-            h = 66 * v
+            h = 48 * v
             b.append(f'<rect x="{bx}" y="{base - h:.1f}" width="20" height="{h:.1f}" rx="5" '
-                     f'fill="{grad(doc, 0, base - 66, 0, base, [t["rose"], t["lilac"]])}" '
+                     f'fill="{grad(doc, 0, base - 48, 0, base, [t["coral"], t["rose"], t["lilac"]])}" '
                      f'style="transform-box:fill-box;transform-origin:bottom;animation:grow {D}s {SOFT} infinite;animation-delay:{i * .12:.2f}s"/>')
         b.append(f'<rect x="{kx}" y="{base + .5}" width="{mw - 98}" height="1" fill="{t["line2"]}"/>')
     else:
@@ -693,7 +661,7 @@ def project(t, kind, eyebrow, head, body, tags, metric):
                 ("const", "kw", "total = useMemo(() => ..., [items])", "plain", "add"),
                 ("return", "kw", "<Cart total={total} />", "tag", None)]
         for i, (k1, c1, rest, c2, mark) in enumerate(rows):
-            yy = ey + 22 + i * 20
+            yy = ey + 20 + i * 18
             if mark:
                 col = "#F87171" if mark == "del" else "#34D399"
                 b.append(f'<rect x="{ex}" y="{yy - 13}" width="{mw}" height="19" fill="{col}" fill-opacity=".14"/>'
@@ -704,7 +672,7 @@ def project(t, kind, eyebrow, head, body, tags, metric):
             b.append(s)
             b.append(doc.t_("code", " " + rest, 10, ex + 38 + w, yy, ED[c2]))
         doc.style("@keyframes pop{0%,25%{opacity:0;transform:translateY(8px) scale(.96)}32%,88%{opacity:1;transform:none}95%,100%{opacity:0}}")
-        bx, byy, bw = ex + 70, ey + 96, mw - 82
+        bx, byy, bw = ex + 70, ey + 78, mw - 82
         msg = "Memoize this: it re-runs on every render."
         b.append(f'<g style="animation:pop {D}s {SOFT} infinite"><rect x="{bx}" y="{byy}" width="{bw}" height="40" rx="10" fill="{t["panel"]}" stroke="{t["line2"]}"/>'
                  f'<rect x="{bx + 8}" y="{byy + 8}" width="24" height="24" rx="7" fill="{grad(doc, bx + 8, 0, bx + 32, 0)}"/>'
@@ -724,79 +692,82 @@ def project(t, kind, eyebrow, head, body, tags, metric):
     x = 24
     for tag in tags:
         tw = W_("semi", tag, 10.5) + 20
-        b.append(f'<rect x="{x}" y="{Hd - 54}" width="{tw:.0f}" height="22" rx="11" fill="{t["raised"]}"/>'
-                 + doc.t_("semi", tag, 10.5, x + 10, Hd - 39, t["text2"]))
+        b.append(f'<rect x="{x}" y="{Hd - 50}" width="{tw:.0f}" height="22" rx="11" fill="{t["raised"]}"/>'
+                 + doc.t_("semi", tag, 10.5, x + 10, Hd - 35, t["text2"]))
         x += tw + 6
     doc.body = b
     return doc
 
 
-# ───────────────────────────── dock ─────────────────────────────
-def dock(t, idx, groups):
-    Wd, Hd = 840, 158
+def stack_all(t):
+    """All six tool groups in one panel: 2 columns x 3 docks, icons magnify with a tooltip in turn."""
+    Wd = 840
+    S, GAP, RH = 34, 6, 72
+    groups = [g for pair in DOCKS for g in pair]
+    Hd = 34 + 3 * RH + 6
     names = " | ".join(f"{g}: " + ", ".join(n for _, n in items) for g, items in groups)
-    doc = Doc(Wd, Hd, names, names, t)
+    doc = Doc(Wd, Hd, "Tech stack", names, t)
     b = []
     for gi, (g, items) in enumerate(groups):
-        ox, sw = 10 + gi * 420, 400
+        col, row = gi % 2, gi // 2
+        ox, sw = 4 + col * 420, 412
+        sy = 34 + row * RH
+        b.append(shadow(doc, ox, sy, sw, 50, 16))
+        b.append(f'<rect x="{ox}" y="{sy}" width="{sw}" height="50" rx="16" fill="{t["panel"]}" stroke="{t["line"]}"/>')
+        b.append(f'<rect x="{ox + 14}" y="{sy + 17}" width="3" height="16" rx="1.5" fill="{grad(doc, 0, sy + 17, 0, sy + 33)}"/>')
+        b.append(doc.t_("bold", g, 11.5, ox + 24, sy + 29.5, t["text"]))
         n = len(items)
-        S, GAP = 44, 10
-        rowW = n * S + (n - 1) * GAP
-        sx0 = ox + sw / 2 - rowW / 2
-        sy = 62
-        b.append(shadow(doc, ox, sy, sw, 60, 20))
-        b.append(f'<rect x="{ox}" y="{sy}" width="{sw}" height="60" rx="20" fill="{t["panel"]}" stroke="{t["line"]}"/>')
-        b.append(doc.t_("bold", g, 13, ox + sw / 2, Hd - 12, t["text"], anchor="middle"))
-        D = n * 0.8 + 2.4
-        span = 0.8 / D * 100
+        x0 = ox + sw - 10 - n * S - (n - 1) * GAP
+        D = n * 0.7 + 2.0
+        span = 0.7 / D * 100
         k = f"mg{n}"
-        doc.style(f"@keyframes {k}{{0%{{transform:translateY(0) scale(1)}}{span * .5:.2f}%{{transform:translateY(-12px) scale(1.2)}}"
+        doc.style(f"@keyframes {k}{{0%{{transform:translateY(0) scale(1)}}{span * .5:.2f}%{{transform:translateY(-6px) scale(1.18)}}"
                   f"{span:.2f}%,100%{{transform:translateY(0) scale(1)}}}}"
                   f"@keyframes {k}t{{0%{{opacity:0;transform:translateY(4px)}}{span * .25:.2f}%,{span * .8:.2f}%{{opacity:1;transform:none}}"
                   f"{span * 1.05:.2f}%,100%{{opacity:0}}}}")
         for i, (key, label) in enumerate(items):
-            x = sx0 + i * (S + GAP)
+            x = x0 + i * (S + GAP)
             y = sy + 8
-            delay = i * 0.8 + gi * 0.4 + idx * 0.3
-            tile = f'<rect x="{x}" y="{y}" width="{S}" height="{S}" rx="13" fill="{t["raised"]}" stroke="{t["line"]}"/>'
+            delay = i * 0.7 + gi * 0.45
+            tile = f'<rect x="{x}" y="{y}" width="{S}" height="{S}" rx="11" fill="{t["raised"]}" stroke="{t["line"]}"/>'
             if key in ICONS:
-                tile += brand(key, x + 11, y + 11, 22, brand_color(t, key))
+                tile += brand(key, x + 8, y + 8, 18, brand_color(t, key))
             else:
                 mono = {"playwright": "Pw", "zustand": "Zu"}[key]
-                tile += doc.t_("heavy", mono, 15, x + S / 2, y + S / 2 + 5.5, t["text2"], anchor="middle")
+                tile += doc.t_("heavy", mono, 12.5, x + S / 2, y + S / 2 + 4.5, t["text2"], anchor="middle")
             b.append(f'<g style="transform-box:fill-box;transform-origin:bottom;animation:{k} {D:.1f}s {EASE} infinite;'
                      f'animation-delay:{delay:.2f}s">{tile}</g>')
-            tw = W_("semi", label, 10.5) + 16
-            tx = x + S / 2 - tw / 2
+            tw = W_("semi", label, 10) + 14
+            tx = min(max(x + S / 2 - tw / 2, 2), Wd - tw - 2)
             b.append(f'<g style="opacity:0;animation:{k}t {D:.1f}s {EASE} infinite;animation-delay:{delay:.2f}s">'
-                     f'<rect x="{tx:.1f}" y="{sy - 50}" width="{tw:.0f}" height="22" rx="7" fill="{t["tooltip"]}"/>'
-                     f'<path d="M{x + S / 2 - 5} {sy - 28.5}l5 5 5-5z" fill="{t["tooltip"]}"/>'
-                     + doc.t_("semi", label, 10.5, x + S / 2, sy - 35, t["tooltipText"], anchor="middle") + "</g>")
+                     f'<rect x="{tx:.1f}" y="{sy - 30}" width="{tw:.0f}" height="20" rx="6" fill="{t["tooltip"]}"/>'
+                     f'<path d="M{x + S / 2 - 4} {sy - 10.5}l4 4 4-4z" fill="{t["tooltip"]}"/>'
+                     + doc.t_("semi", label, 10, tx + tw / 2, sy - 16.5, t["tooltipText"], anchor="middle") + "</g>")
     doc.body = b
     return doc
 
 
 # ───────────────────────────── learning to-do ─────────────────────────────
 def todo(t):
-    Wd, Hd = 840, 330
+    Wd, Hd = 840, 262
     items = [("React 19 & the React Compiler", "Actions · use() · optimistic UI", "In progress", "rose"),
              ("Next.js Server Actions & Partial Prerendering", "Faster, leaner data flows", "In progress", "rose"),
              ("AI engineering", "RAG · tool calling · streaming UI with the Vercel AI SDK", "Exploring", "lilac"),
              ("Model Context Protocol & AI agents", "Agents that help developers ship", "Up next", "coral")]
     doc = Doc(Wd, Hd, "Currently learning", "; ".join(f"{a} ({b}), {c}" for a, b, c, _ in items), t)
-    ch, cp = window_chrome(doc, 8, 6, Wd - 16, Hd - 22, 18, chrome_h=44)
+    ch, cp = window_chrome(doc, 8, 6, Wd - 16, Hd - 22, 18, chrome_h=40)
     b = [ch]
-    b.append(doc.t_("bold", "learning.todo", 13.5, 92, 34, t["text"]))
-    b.append(doc.t_("medium", "4 tasks · updated weekly", 11, Wd - 32, 33, t["text3"], anchor="end"))
+    b.append(doc.t_("bold", "learning.todo", 13, 92, 31, t["text"]))
+    b.append(doc.t_("medium", "4 tasks · updated weekly", 11, Wd - 32, 30, t["text3"], anchor="end"))
     doc.style("@keyframes ind{0%{transform:translateX(-90px)}100%{transform:translateX(250px)}}"
               "@keyframes tick{0%,30%{stroke-dashoffset:20}45%,85%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:20}}")
     for i, (head, sub, status, col) in enumerate(items):
-        y = 72 + i * 62
+        y = 58 + i * 46
         if i:
-            b.append(f'<rect x="32" y="{y - 10}" width="{Wd - 64}" height="1" fill="{t["line"]}"/>')
+            b.append(f'<rect x="32" y="{y - 5}" width="{Wd - 64}" height="1" fill="{t["line"]}"/>')
         b.append(f'<rect x="34" y="{y + 6}" width="20" height="20" rx="6" fill="{t["panel"]}" stroke="{t["line2"]}" stroke-width="1.4"/>')
-        b.append(doc.t_("bold", head, 14, 70, y + 15, t["text"]))
-        b.append(doc.t_("body", sub, 11.5, 70, y + 33, t["text3"]))
+        b.append(doc.t_("bold", head, 13.5, 70, y + 15, t["text"]))
+        b.append(doc.t_("body", sub, 11, 70, y + 31, t["text3"]))
         sw = W_("semi", status, 10.5) + 22
         sx = Wd - 300 - sw
         b.append(f'<rect x="{sx:.0f}" y="{y + 6}" width="{sw:.0f}" height="22" rx="11" fill="{t[col]}" fill-opacity=".12"/>'
@@ -813,13 +784,13 @@ def todo(t):
 
 # ───────────────────────────── footer chat ─────────────────────────────
 def chat(t):
-    Wd, Hd = 840, 360
+    Wd, Hd = 840, 306
     doc = Doc(Wd, Hd, "Let's build something beautiful",
               "A chat from Neelima: Looking for a frontend engineer who sweats every pixel and every millisecond? "
               "Let's build something beautiful together. Email neelimaakkiraju2001@gmail.com", t)
     b = [canvas(doc, Wd, Hd, blobs=[(0.1, 0.9, 0.5, "blobB", "bA"), (0.9, 0.1, 0.5, "blobA", "bB"), (0.5, 0.5, 0.35, "blobC", "bA")])]
-    cw, chh = 520, 300
-    cx, cy = Wd / 2 - cw / 2, 30
+    cw, chh = 520, 258
+    cx, cy = Wd / 2 - cw / 2, 22
     ch, cp = window_chrome(doc, cx, cy, cw, chh, 20, chrome_h=58, lights=False)
     b.append(ch)
     ax, ay = cx + 34, cy + 29
@@ -855,7 +826,7 @@ def chat(t):
         return r, h
 
     bx = cx + 24
-    y = cy + 80
+    y = cy + 74
     b.append(typing(0.4, 1.6, bx, y))
     s, h = bubble(bx, y, ["Hi there! Looking for a frontend engineer", "who sweats every pixel and every millisecond?"], show(1.6, "m1"))
     b.append(s)
@@ -870,11 +841,6 @@ def chat(t):
     b.append(f'<g class="{k}"><rect x="{bx}" y="{y}" width="{mw:.0f}" height="38" rx="19" fill="{grad(doc, bx, 0, bx + mw, 0)}"/>'
              + icon("mail", bx + 16, y + 10, 18, "#FFFFFF", 1.8)
              + doc.t_("semi", mail, 12.5, bx + 42, y + 24, "#FFFFFF") + "</g>")
-    iy = cy + chh - 50
-    b.append(f'<rect x="{cx + 16}" y="{iy}" width="{cw - 32}" height="36" rx="18" fill="{t["raised"]}"/>')
-    b.append(doc.t_("medium", "Write a message...", 12.5, cx + 34, iy + 22.5, t["text3"]))
-    b.append(f'<circle cx="{cx + cw - 36}" cy="{iy + 18}" r="14" fill="{grad(doc, cx + cw - 50, 0, cx + cw - 22, 0)}"/>')
-    b.append(icon("send", cx + cw - 44, iy + 10, 16, "#FFFFFF", 1.8))
     doc.body = b
     return doc
 
@@ -915,31 +881,23 @@ def main():
         w("link-resume.svg", link(t, "Resume", "View my CV", "doc", False))
         w("metrics.svg", metrics(t))
         w("ruler.svg", ruler(t))
-        for key, comp, comment in (("about", "AboutMe", "// who I am"), ("craft", "Craft", "// what I bring"),
+        for key, comp, comment in (("about", "AboutMe", "// who I am"),
                                    ("projects", "Projects", "// building now"), ("stack", "Stack", "// tools I love"),
                                    ("learning", "Learning", "// always shipping, always learning"),
                                    ("activity", "Activity", "// on GitHub")):
             w(f"title-{key}.svg", title(t, comp, comment))
-        w("craft-ai.svg", craft(t, 0, "AI-native", "AI-native development",
-                                "Claude Code, Cursor and Copilot in my daily loop, with custom prompts for tests and reviews.", "spark"))
-        w("craft-nextjs.svg", craft(t, 1, "Architecture", "Next.js App Router",
-                                    "Server Components, SSR / SSG / ISR and typed GraphQL data layers in TypeScript.", "layers"))
-        w("craft-performance.svg", craft(t, 2, "Performance", "Performance first",
-                                         "Core Web Vitals, INP and bundle budgets treated as features, not afterthoughts.", "gauge"))
-        w("craft-a11y.svg", craft(t, 3, "Accessibility", "Accessible by default",
-                                  "WCAG 2.2 AA, semantic HTML, ARIA and screen-reader-tested interfaces for everyone.", "a11y"))
         w("project-crm.svg", project(t, "crm", "ENTERPRISE · TECHENHANCE", "CRM Platform",
                                      "An enterprise CRM with fast, data-dense dashboards and a typed GraphQL data layer.",
                                      ["Next.js 14", "TypeScript", "GraphQL"], None))
         w("project-reviewer.svg", project(t, "review", "VS CODE EXTENSION", "AI Code Review Assistant",
                                           "Reviews code right inside VS Code with the Claude API: explains issues and suggests fixes.",
                                           ["VS Code API", "Claude API", "Prompt design"], "200+ installs · 4.8 / 5"))
-        for i, groups in enumerate(DOCKS):
-            w(f"dock-{i + 1}.svg", dock(t, i, groups))
+        w("stack.svg", stack_all(t))
         w("learning.svg", todo(t))
         w("chat.svg", chat(t))
     from coder import coder
-    sizes["coder.svg"] = write("coder.svg", coder(Doc, THEMES["light"], IC))
+    for name, t in THEMES.items():
+        sizes[f"{name}/coder.svg"] = write(f"{name}/coder.svg", coder(Doc, t, IC, dark=name == "dark"))
     sizes["compact/hero.svg"] = write("compact/hero.svg", hero(THEMES["light"], compact=True))
     sizes["compact/hero-dark.svg"] = write("compact/hero-dark.svg", hero(THEMES["dark"], compact=True))
     print(f"{len(sizes)} files, {sum(sizes.values()) / 1024:.0f} KB")
