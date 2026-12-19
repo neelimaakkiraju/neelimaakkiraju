@@ -1,38 +1,46 @@
 <h1 align="center">Hi 👋, I'm Neelima Akkiraju</h1>
-<h3 align="center">Frontend Developer | React & Next.js Specialist | AI-Assisted Development Enthusiast</h3>
+<h3 align="center">Frontend Developer · React & Next.js Specialist · AI-Native Engineer</h3>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=your-username&label=Profile%20views&color=0e75b6&style=flat" alt="profile views" />
+  <a href="https://github.com/neelimaakkiraju">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=0E75B6&center=true&vCenter=true&width=600&lines=Building+fast%2C+accessible+web+apps+%E2%9A%A1;React+19+%2B+Next.js+App+Router+%F0%9F%9A%80;Shipping+AI-powered+UX+with+LLMs+%F0%9F%A4%96;Agentic+coding+%2B+MCP+enthusiast+%F0%9F%A7%A0" alt="Typing SVG" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=neelimaakkiraju&label=Profile%20views&color=0e75b6&style=flat" alt="profile views" />
+  <a href="https://neelima-portfolio-website.netlify.app/"><img src="https://img.shields.io/badge/Open_to-Frontend_%26_AI_roles-2ea44f?style=flat" alt="Open to work" /></a>
 </p>
 
 <img align="right" alt="Coding" width="400" src="https://raw.githubusercontent.com/devSouvik/devSouvik/master/gif3.gif">
 
 ### 🚀 About Me
-- Build responsive, user-centric web applications with **React** and **Next.js**
-- Implement clean, maintainable code following industry best practices
-- Explore AI-powered development workflows to enhance productivity
-- Continuously learning and adapting to new technologies
+- Build responsive, accessible, user-centric web apps with **React** and **Next.js (App Router)**
+- Write clean, type-safe, maintainable code with **TypeScript** and modern tooling
+- Bring **AI into the product and the workflow** — LLM-powered features, agentic coding, and smart dev tooling
+- Care deeply about **Core Web Vitals**, accessibility, and great developer experience
 
 <table>
 <tr><td>
 
 #### 🔭 Currently Working On
-- Building enterprise **CRM platform** at **Techenhance**
+- Building an enterprise **CRM platform** at **Techenhance**
   - Tech Stack: Next.js 14, TypeScript, GraphQL
-- Developing **AI-Powered Code Review Assistant**
+- Developing an **AI-Powered Code Review Assistant**
   - VS Code extension with Claude API integration
   - 200+ installs, 4.8/5.0 rating
 
 #### 🌱 Currently Learning
-- Advanced **Server Components** in Next.js 14
-- **Prompt Engineering** for AI workflows
-- **GraphQL optimization** for large-scale apps
+- **React 19** & the **React Compiler** (Actions, `use()`, optimistic UI)
+- **Next.js** Server Components, Server Actions & Partial Prerendering
+- **AI Engineering** — RAG, tool calling, streaming UI with the **Vercel AI SDK**
+- **Model Context Protocol (MCP)** & building AI agents for dev workflows
 
 #### 👯 Open to Collaborate On
-- 🎨 Open-source React component libraries
-- 🤖 AI-powered developer productivity tools
-- ♿ Accessibility-focused projects (WCAG 2.1 AA)
-- ⚡ Performance optimization initiatives
+- 🎨 Open-source React component libraries (shadcn/ui-style, Tailwind CSS)
+- 🤖 AI agents, MCP servers & developer productivity tools
+- ♿ Accessibility-focused projects (WCAG 2.2 AA)
+- ⚡ Performance optimization initiatives (Core Web Vitals, INP)
 
 </td></tr>
 <tr><td>
@@ -40,11 +48,11 @@
 #### 💬 Ask Me About
 ```typescript
 const expertise = {
-  aiDevelopment: ['GitHub Copilot', 'Cursor AI', 'Claude API'],
-  nextjs: ['SSR/SSG', 'Server Components', 'App Router'],
-  performance: ['Core Web Vitals', 'Bundle Optimization'],
-  accessibility: ['WCAG 2.1', 'Screen Readers', 'ARIA'],
-  react: ['Custom Hooks', 'State Management', 'TypeScript']
+  aiNative: ['Claude Code', 'Cursor', 'GitHub Copilot', 'Claude API', 'MCP'],
+  nextjs: ['App Router', 'Server Components', 'Server Actions', 'SSR/SSG/ISR'],
+  react: ['React 19', 'Custom Hooks', 'State Management', 'TypeScript'],
+  performance: ['Core Web Vitals', 'INP', 'Bundle Optimization'],
+  accessibility: ['WCAG 2.2', 'Screen Readers', 'ARIA'],
 };
 ```
 
@@ -59,10 +67,6 @@ const expertise = {
 </td></tr>
 </table>
 
-
-
-
-
 ## 🛠️ Technical Skills
 
 | Category | Technologies |
@@ -72,9 +76,29 @@ const expertise = {
 | **🔄 State Management** | ![Redux](https://img.shields.io/badge/Redux-764ABC?style=for-the-badge&logo=redux&logoColor=white) ![React Query](https://img.shields.io/badge/React_Query-FF4154?style=for-the-badge&logo=react-query&logoColor=white) ![Zustand](https://img.shields.io/badge/Zustand-000000?style=for-the-badge&logoColor=white) ![Context API](https://img.shields.io/badge/Context_API-61DAFB?style=for-the-badge&logo=react&logoColor=black) |
 | **🧪 Testing** | ![Jest](https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white) ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white) ![Cypress](https://img.shields.io/badge/Cypress-17202C?style=for-the-badge&logo=cypress&logoColor=white) ![Testing Library](https://img.shields.io/badge/Testing_Library-E33332?style=for-the-badge&logo=testing-library&logoColor=white) |
 | **🌐 API & Backend** | ![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=for-the-badge&logo=graphql&logoColor=white) ![Apollo](https://img.shields.io/badge/Apollo_GraphQL-311C87?style=for-the-badge&logo=apollo-graphql&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white) ![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black) |
-| **🤖 AI Development** | ![GitHub Copilot](https://img.shields.io/badge/GitHub_Copilot-000000?style=for-the-badge&logo=github&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-412991?style=for-the-badge&logo=openai&logoColor=white) ![Claude](https://img.shields.io/badge/Claude_API-191919?style=for-the-badge&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor_AI-000000?style=for-the-badge&logoColor=white) |
+| **🤖 AI Development** | ![GitHub Copilot](https://img.shields.io/badge/GitHub_Copilot-000000?style=for-the-badge&logo=github&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-412991?style=for-the-badge&logo=openai&logoColor=white) ![Claude](https://img.shields.io/badge/Claude_API-191919?style=for-the-badge&logo=anthropic&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor_AI-000000?style=for-the-badge&logo=cursor&logoColor=white) ![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white) |
+| **🧠 Exploring Now** | ![MCP](https://img.shields.io/badge/Model_Context_Protocol-000000?style=for-the-badge&logo=modelcontextprotocol&logoColor=white) ![Vercel AI SDK](https://img.shields.io/badge/Vercel_AI_SDK-000000?style=for-the-badge&logo=vercel&logoColor=white) ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?style=for-the-badge&logo=shadcnui&logoColor=white) ![Bun](https://img.shields.io/badge/Bun-000000?style=for-the-badge&logo=bun&logoColor=white) ![Turbopack](https://img.shields.io/badge/Turbopack-EF4444?style=for-the-badge&logo=turbopack&logoColor=white) |
 | **☁️ DevOps & Deploy** | ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white) ![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) |
 | **🔧 Dev Tools** | ![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white) ![Webpack](https://img.shields.io/badge/Webpack-8DD6F9?style=for-the-badge&logo=webpack&logoColor=black) ![ESLint](https://img.shields.io/badge/ESLint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white) ![Prettier](https://img.shields.io/badge/Prettier-F7B93E?style=for-the-badge&logo=prettier&logoColor=black) ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white) |
 
+## 📊 GitHub Stats
 
+<p align="center">
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=neelimaakkiraju&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="GitHub stats" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=neelimaakkiraju&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" />
+</p>
 
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=neelimaakkiraju&theme=tokyonight&hide_border=true" alt="GitHub streak" />
+</p>
+
+<p align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=neelimaakkiraju&theme=tokyo-night&hide_border=true&area=true" alt="Contribution graph" />
+</p>
+
+---
+
+<p align="center">
+  <i>💡 "Ship fast, stay accessible, and let AI handle the boilerplate."</i><br/>
+  ⭐ If you like my work, consider starring a repo — it means a lot!
+</p>
