@@ -1,128 +1,108 @@
 <!--
-  Theme "Aurora Orbit": original SVG artwork in assets/readme/ (dark/, light/ and compact/).
-  Regenerate with assets/readme/_src/build.py (see the header of that file).
+  Theme "Live Canvas": original SVG artwork in assets/readme/ (light/, dark/ and compact/).
+  The profile is styled as a living UI. Regenerate with assets/readme/_src/build.py.
 -->
 
 <p align="center">
   <picture>
-    <source media="(max-width: 1000px)" srcset="assets/readme/compact/hero.svg">
+    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/readme/compact/hero-dark.svg">
+    <source media="(max-width: 700px)" srcset="assets/readme/compact/hero.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/hero.svg">
-    <img src="assets/readme/light/hero.svg" alt="Neelima Akkiraju, Frontend Engineer and AI-native developer. React and Next.js specialist building fast, accessible interfaces amplified by AI. Open to Frontend and AI roles." width="100%">
+    <img src="assets/readme/light/hero.svg" alt="Neelima Akkiraju: Frontend Engineer, UI craft, AI-native. I design and build fast, accessible interfaces with React, Next.js and a little help from AI. Available for Frontend and AI roles." width="100%">
   </picture>
-</p>
-
-<p align="center">
-I build <b>fast, accessible, beautifully crafted web apps</b> with <b>React</b>, <b>Next.js</b> and <b>TypeScript</b>,
-and I bring <b>AI into both the product and the workflow</b>: LLM-powered features, agentic coding and smart developer tooling.
 </p>
 
 <p align="center">
   <a href="https://neelima-portfolio-website.netlify.app/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/pill-portfolio.svg">
-    <img src="assets/readme/light/pill-portfolio.svg" alt="Portfolio: view my projects" width="268">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/link-portfolio.svg">
+    <img src="assets/readme/light/link-portfolio.svg" alt="View portfolio: projects and case studies" width="264">
   </picture>
   </a>
   <a href="mailto:neelimaakkiraju2001@gmail.com">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/pill-email.svg">
-    <img src="assets/readme/light/pill-email.svg" alt="Email: say hello" width="268">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/link-email.svg">
+    <img src="assets/readme/light/link-email.svg" alt="Email me" width="264">
   </picture>
   </a>
   <a href="https://drive.google.com/file/d/1cATQ0kpk2WBRIoz7zp3zdH-GE8NVnVbc/view?usp=drive_link">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/pill-resume.svg">
-    <img src="assets/readme/light/pill-resume.svg" alt="Resume: view my CV" width="268">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/link-resume.svg">
+    <img src="assets/readme/light/link-resume.svg" alt="Resume: view my CV" width="264">
   </picture>
   </a>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/stat-velocity.svg">
-    <img src="assets/readme/light/stat-velocity.svg" alt="40% faster delivery with AI-assisted workflows" width="256">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/stat-boilerplate.svg">
-    <img src="assets/readme/light/stat-boilerplate.svg" alt="60% less boilerplate through custom AI prompts" width="256">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/stat-adoption.svg">
-    <img src="assets/readme/light/stat-adoption.svg" alt="200+ installs of my AI code-review extension, rated 4.8 out of 5" width="256">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/metrics.svg">
+    <img src="assets/readme/light/metrics.svg" alt="40% faster delivery with AI-assisted workflows. 60% less boilerplate through custom AI prompts. 200+ installs of my AI code-review extension, rated 4.8 out of 5." width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/divider.svg">
-    <img src="assets/readme/light/divider.svg" alt="" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/ruler.svg">
+    <img src="assets/readme/light/ruler.svg" alt="" width="100%">
   </picture>
 </p>
 
-<p align="center">
+<p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/heading-about.svg">
-    <img src="assets/readme/light/heading-about.svg" alt="01 · About me">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/title-about.svg">
+    <img src="assets/readme/light/title-about.svg" alt="<AboutMe /> who I am" width="100%">
   </picture>
 </p>
 
 <img align="right" alt="Coding" width="400" src="https://raw.githubusercontent.com/devSouvik/devSouvik/master/gif3.gif">
 
-- ⚛️ I craft responsive, user-centric interfaces with **React** and **Next.js (App Router)**
-- 🧩 I write clean, type-safe, maintainable code that teams enjoy working in
-- 🤖 I use **LLMs as a co-architect**, not just a code generator: design decisions, refactors and full test suites
-- ⚡ I care about **Core Web Vitals**, accessibility and a great developer experience
+**Hi, I'm Neelima** 👋 a frontend engineer who lives where **design meets code**.
+
+- 🎨 I turn designs into **pixel-perfect, responsive interfaces** with React and Next.js
+- 🧩 I build **reusable component systems** that teams enjoy working with
+- 🤖 I use **LLMs as a co-architect**: design decisions, refactors and full test suites
+- ⚡ I sweat the details: **Core Web Vitals**, accessibility and smooth micro-interactions
 - 🌱 Always learning, always shipping
 
 <br clear="right"/>
 
-```typescript
-const neelima = {
-  role:          'Frontend Engineer · AI-native',
-  stack:         ['React', 'Next.js', 'TypeScript', 'GraphQL'],
-  aiToolkit:     ['Claude Code', 'Cursor', 'GitHub Copilot', 'Claude API', 'MCP'],
-  obsessions:    ['Core Web Vitals', 'INP', 'WCAG 2.2', 'Design systems'],
-  openTo:        'Frontend & AI roles, open source, collaborations',
-};
-```
-
-<p align="center">
+<p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/heading-bring.svg">
-    <img src="assets/readme/light/heading-bring.svg" alt="02 · What I bring">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/title-craft.svg">
+    <img src="assets/readme/light/title-craft.svg" alt="<Craft /> what I bring" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/bring-ai.svg">
-    <img src="assets/readme/light/bring-ai.svg" alt="AI-native development: Claude Code, Cursor and Copilot in my daily loop, with custom prompts for tests and reviews." width="408">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/craft-ai.svg">
+    <img src="assets/readme/light/craft-ai.svg" alt="AI-native development: Claude Code, Cursor and Copilot in my daily loop, with custom prompts for tests and reviews." width="408">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/bring-nextjs.svg">
-    <img src="assets/readme/light/bring-nextjs.svg" alt="Next.js App Router: Server Components, SSR, SSG, ISR and typed GraphQL data layers in TypeScript." width="408">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/craft-nextjs.svg">
+    <img src="assets/readme/light/craft-nextjs.svg" alt="Next.js App Router: Server Components, SSR, SSG, ISR and typed GraphQL data layers in TypeScript." width="408">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/bring-performance.svg">
-    <img src="assets/readme/light/bring-performance.svg" alt="Performance first: Core Web Vitals, INP and bundle budgets treated as features, not afterthoughts." width="408">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/craft-performance.svg">
+    <img src="assets/readme/light/craft-performance.svg" alt="Performance first: Core Web Vitals, INP and bundle budgets treated as features, not afterthoughts." width="408">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/bring-a11y.svg">
-    <img src="assets/readme/light/bring-a11y.svg" alt="Accessible by default: WCAG 2.2 AA, semantic HTML, ARIA and screen-reader-tested interfaces." width="408">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/craft-a11y.svg">
+    <img src="assets/readme/light/craft-a11y.svg" alt="Accessible by default: WCAG 2.2 AA, semantic HTML, ARIA and screen-reader-tested interfaces." width="408">
   </picture>
 </p>
 
-<p align="center">
+<p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/heading-building.svg">
-    <img src="assets/readme/light/heading-building.svg" alt="03 · Building now">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/title-projects.svg">
+    <img src="assets/readme/light/title-projects.svg" alt="<Projects /> building now" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/project-crm.svg">
-    <img src="assets/readme/light/project-crm.svg" alt="Enterprise CRM platform at Techenhance, built with Next.js 14, TypeScript and GraphQL." width="408">
+    <img src="assets/readme/light/project-crm.svg" alt="CRM Platform: an enterprise CRM at Techenhance with fast, data-dense dashboards. Next.js 14, TypeScript, GraphQL." width="408">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/project-reviewer.svg">
@@ -130,91 +110,79 @@ const neelima = {
   </picture>
 </p>
 
-<p align="center">
+<p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/heading-stack.svg">
-    <img src="assets/readme/light/heading-stack.svg" alt="04 · Tech stack">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/title-stack.svg">
+    <img src="assets/readme/light/title-stack.svg" alt="<Stack /> tools I love" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/stack-1.svg">
-    <img src="assets/readme/light/stack-1.svg" alt="Frontend core: React, Next.js, TypeScript, JavaScript, HTML5, CSS" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/dock-1.svg">
+    <img src="assets/readme/light/dock-1.svg" alt="Frontend core: React, Next.js, TypeScript, JavaScript, HTML5, CSS. Styling and UI: Tailwind CSS, Sass, Styled Components, shadcn/ui, Figma, Storybook." width="100%">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/stack-2.svg">
-    <img src="assets/readme/light/stack-2.svg" alt="Styling and UI: Tailwind CSS, Sass, Styled Components, shadcn/ui, Figma, Storybook" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/dock-2.svg">
+    <img src="assets/readme/light/dock-2.svg" alt="State and data: Redux, React Query, Zustand, GraphQL, Apollo. Testing: Jest, Vitest, Playwright, Cypress, Testing Library." width="100%">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/stack-3.svg">
-    <img src="assets/readme/light/stack-3.svg" alt="State and data: Redux, React Query, Zustand, GraphQL, Apollo" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/dock-3.svg">
+    <img src="assets/readme/light/dock-3.svg" alt="Backend and cloud: Node.js, Express, MongoDB, Firebase, Vercel, Netlify, Docker. AI and tooling: Claude, Cursor, GitHub Copilot, MCP, Git, GitHub Actions, Vite." width="100%">
   </picture>
+</p>
+
+<p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/stack-4.svg">
-    <img src="assets/readme/light/stack-4.svg" alt="Testing: Jest, Vitest, Playwright, Cypress, Testing Library" width="100%">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/stack-5.svg">
-    <img src="assets/readme/light/stack-5.svg" alt="Backend and cloud: Node.js, Express, MongoDB, Firebase, Vercel, Netlify, Docker" width="100%">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/stack-6.svg">
-    <img src="assets/readme/light/stack-6.svg" alt="AI and tooling: Claude, Cursor, GitHub Copilot, MCP, Git, GitHub Actions, Vite" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/title-learning.svg">
+    <img src="assets/readme/light/title-learning.svg" alt="<Learning /> always shipping, always learning" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/heading-exploring.svg">
-    <img src="assets/readme/light/heading-exploring.svg" alt="05 · Currently exploring">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/learning.svg">
+    <img src="assets/readme/light/learning.svg" alt="Currently learning: React 19 and the React Compiler; Next.js Server Actions and Partial Prerendering; AI engineering with RAG, tool calling and the Vercel AI SDK; Model Context Protocol and AI agents." width="100%">
+  </picture>
+</p>
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/title-activity.svg">
+    <img src="assets/readme/light/title-activity.svg" alt="<Activity /> on GitHub" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/roadmap.svg">
-    <img src="assets/readme/light/roadmap.svg" alt="Currently exploring: React 19 and the React Compiler; Next.js Server Actions and Partial Prerendering; AI engineering with RAG, tool calling and the Vercel AI SDK; MCP and AI agents for developer workflows." width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=neelimaakkiraju&show_icons=true&count_private=true&hide_rank=true&hide=issues,contribs&hide_border=true&border_radius=20&bg_color=17141F&title_color=F472A6&icon_color=A78BFA&text_color=C5BFD9&ring_color=FF8A6B">
+    <img src="https://github-readme-stats.vercel.app/api?username=neelimaakkiraju&show_icons=true&count_private=true&hide_rank=true&hide=issues,contribs&hide_border=true&border_radius=20&bg_color=FFFFFF&title_color=E0457B&icon_color=7C5CFF&text_color=4B4662&ring_color=F26B4F" alt="Neelima's GitHub stats" height="170">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=neelimaakkiraju&layout=compact&langs_count=6&hide=ejs,dockerfile&hide_border=true&border_radius=20&bg_color=17141F&title_color=F472A6&icon_color=A78BFA&text_color=C5BFD9&ring_color=FF8A6B">
+    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=neelimaakkiraju&layout=compact&langs_count=6&hide=ejs,dockerfile&hide_border=true&border_radius=20&bg_color=FFFFFF&title_color=E0457B&icon_color=7C5CFF&text_color=4B4662&ring_color=F26B4F" alt="Most used languages" height="170">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/heading-activity.svg">
-    <img src="assets/readme/light/heading-activity.svg" alt="06 · GitHub activity">
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=neelimaakkiraju&hide_border=true&border_radius=20&background=17141F&ring=F472A6&fire=FF8A6B&currStreakNum=F6F3FF&currStreakLabel=F472A6&sideNums=F6F3FF&sideLabels=A78BFA&dates=9D96B5&stroke=2A2539">
+    <img src="https://streak-stats.demolab.com?user=neelimaakkiraju&hide_border=true&border_radius=20&background=FFFFFF&ring=E0457B&fire=F26B4F&currStreakNum=1D1A2C&currStreakLabel=E0457B&sideNums=1D1A2C&sideLabels=7C5CFF&dates=6D6787&stroke=EDE6F3" alt="GitHub contribution streak">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=neelimaakkiraju&show_icons=true&count_private=true&hide_rank=true&hide=issues,contribs&hide_border=true&border_radius=18&bg_color=110F1C&title_color=C4B5FD&icon_color=F472B6&text_color=BDB7D2&ring_color=22D3EE">
-    <img src="https://github-readme-stats.vercel.app/api?username=neelimaakkiraju&show_icons=true&count_private=true&hide_rank=true&hide=issues,contribs&hide_border=true&border_radius=18&bg_color=F8F7FD&title_color=6D28D9&icon_color=DB2777&text_color=3D3752&ring_color=0891B2" alt="Neelima's GitHub stats" height="170">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=neelimaakkiraju&layout=compact&langs_count=6&hide=ejs,dockerfile&hide_border=true&border_radius=18&bg_color=110F1C&title_color=C4B5FD&icon_color=F472B6&text_color=BDB7D2&ring_color=22D3EE">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=neelimaakkiraju&layout=compact&langs_count=6&hide=ejs,dockerfile&hide_border=true&border_radius=18&bg_color=F8F7FD&title_color=6D28D9&icon_color=DB2777&text_color=3D3752&ring_color=0891B2" alt="Most used languages" height="170">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=neelimaakkiraju&hide_border=true&border_radius=18&background=110F1C&ring=A78BFA&fire=F472B6&currStreakNum=F4F2FA&currStreakLabel=C4B5FD&sideNums=F4F2FA&sideLabels=C4B5FD&dates=8F88AA&stroke=272339">
-    <img src="https://streak-stats.demolab.com?user=neelimaakkiraju&hide_border=true&border_radius=18&background=F8F7FD&ring=7C3AED&fire=DB2777&currStreakNum=16121F&currStreakLabel=6D28D9&sideNums=16121F&sideLabels=6D28D9&dates=5D5775&stroke=DDD8EC" alt="GitHub contribution streak">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/divider.svg">
-    <img src="assets/readme/light/divider.svg" alt="" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/ruler.svg">
+    <img src="assets/readme/light/ruler.svg" alt="" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <a href="mailto:neelimaakkiraju2001@gmail.com">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/footer.svg">
-    <img src="assets/readme/light/footer.svg" alt="Let's build something together. Open to frontend and AI-focused roles, collaborations and open source. Email neelimaakkiraju2001@gmail.com" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/chat.svg">
+    <img src="assets/readme/light/chat.svg" alt="Hi there! Looking for a frontend engineer who sweats every pixel and every millisecond? Let's build something beautiful together: neelimaakkiraju2001@gmail.com" width="100%">
   </picture>
   </a>
 </p>
