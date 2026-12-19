@@ -938,6 +938,8 @@ def main():
             w(f"dock-{i + 1}.svg", dock(t, i, groups))
         w("learning.svg", todo(t))
         w("chat.svg", chat(t))
+    from coder import coder
+    sizes["coder.svg"] = write("coder.svg", coder(Doc, THEMES["light"], IC))
     sizes["compact/hero.svg"] = write("compact/hero.svg", hero(THEMES["light"], compact=True))
     sizes["compact/hero-dark.svg"] = write("compact/hero-dark.svg", hero(THEMES["dark"], compact=True))
     print(f"{len(sizes)} files, {sum(sizes.values()) / 1024:.0f} KB")

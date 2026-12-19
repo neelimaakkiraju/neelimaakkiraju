@@ -54,7 +54,7 @@
   </picture>
 </p>
 
-<img align="right" alt="Coding" width="400" src="https://raw.githubusercontent.com/devSouvik/devSouvik/master/gif3.gif">
+<img align="right" alt="Animated illustration of a girl coding on her laptop" width="400" src="assets/readme/coder.svg">
 
 **Hi, I'm Neelima** 👋 a frontend engineer who lives where **design meets code**.
 
