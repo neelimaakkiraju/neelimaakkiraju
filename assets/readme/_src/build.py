@@ -23,7 +23,8 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.dirname(HERE)
+ASSET_V = "v2"  # bump when images change so GitHub and browsers drop their cached copies
+OUT = os.path.join(os.path.dirname(HERE), ASSET_V)
 GRID = 856  # every full-width image shares this width; cards sit 8px inside it
 FONT_DIR = os.environ.get("FONT_DIR", "")
 ICONS = json.load(open(os.path.join(HERE, "icons.json")))
@@ -197,6 +198,10 @@ class Doc:
         body = "".join(self.body)
         if self.padl:
             body = f'<g transform="translate({self.padl} 0)">{body}</g>'
+        # Gentle entrance: fades and rises in once when the image loads (base state stays visible).
+        css += f"@keyframes enter{{from{{opacity:0;transform:translateY(14px)}}}}.enter{{animation:enter 1s {SOFT} backwards}}"
+        style = f"<style>{css}{REDUCED}</style>"
+        body = f'<g class="enter">{body}</g>'
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:g}" height="{self.h}" '
                 f'viewBox="0 0 {w:g} {self.h}" role="img" aria-labelledby="t d">'
                 f'<title id="t">{esc(self.title)}</title><desc id="d">{esc(self.desc)}</desc>'
@@ -772,6 +777,45 @@ def stack_all(t):
     return doc
 
 
+def experience(t):
+    """Career timeline: the line draws in, each role rises in turn, the current role pulses."""
+    Wd, Hd = GRID, 240
+    roles = [("Evtaar", "Frontend Developer", "Feb 2026 – Present", "Current role",
+              "React dashboards and CRMs with live chat, Stripe payments and PDF documents."),
+             ("Techenhance", "Frontend Developer", "Apr 2025 – Jun 2025", "40% less manual tracking",
+              "A Next.js and TypeScript CRM with GraphQL reporting and 20+ components."),
+             ("Remote Contracting", "Frontend Developer", "Jul 2024 – Mar 2025", "40% faster page loads",
+              "Responsive interfaces and 99.9% uptime on Vercel and Netlify."),
+             ("AGM Global Solutions", "Frontend Developer", "May 2023 – Jun 2024", "35% more engagement",
+              "React and Next.js apps tuned with lazy loading and code splitting.")]
+    doc = Doc(Wd, Hd, "Experience", " ".join(f"{c}, {r}, {d}: {m}. {b}" for c, r, d, m, b in roles), t)
+    b = [shadow(doc, 8, 6, Wd - 16, Hd - 22, 24),
+         f'<rect x="8.5" y="6.5" width="{Wd - 17}" height="{Hd - 23}" rx="24" fill="{t["panel"]}" stroke="{t["line"]}"/>']
+    x0, cw, ly = 34, (Wd - 16 - 52) / 4, 62
+    doc.style("@keyframes draw{from{transform:scaleX(0)}}"
+              "@keyframes rise{from{opacity:0;transform:translateY(10px)}}"
+              "@keyframes dot{from{opacity:0;transform:scale(.2)}}")
+    b.append(f'<rect x="{x0}" y="{ly - .75}" width="{Wd - 2 * x0}" height="1.5" rx=".75" fill="{t["line2"]}" '
+             f'style="transform-box:fill-box;transform-origin:left;animation:draw 1.6s {SOFT} .3s backwards"/>')
+    for i, (co, role, dates, chip, body) in enumerate(roles):
+        x = x0 + i * cw
+        dl = .45 + i * .22
+        dot = (dot_pulse(doc, x + 6, ly, 6, t["accent"]) if i == 0 else
+               f'<circle cx="{x + 6}" cy="{ly}" r="6" fill="{t["panel"]}" stroke="{t["accent"]}" stroke-width="2"/>')
+        b.append(f'<g style="transform-box:fill-box;transform-origin:center;animation:dot .6s {SOFT} {dl:.2f}s backwards">{dot}</g>')
+        g = [doc.t_("codem", dates, 10, x, 38, t["text3"]),
+             doc.t_("heavy", co, fit("heavy", co, 15.5, cw - 18), x, 98, t["text"]),
+             doc.t_("medium", role, 11.5, x, 116, t["text3"])]
+        tw = W_("bold", chip, 10.5) + 20
+        g.append(f'<rect x="{x}" y="128" width="{tw:.0f}" height="22" rx="11" fill="{t["fill"]}"/>'
+                 + doc.t_("bold", chip, 10.5, x + 10, 143, t["onFill"]))
+        for j, l in enumerate(wrap("body", body, 11.5, cw - 22)[:3]):
+            g.append(doc.t_("body", l, 11.5, x, 172 + j * 17, t["text2"]))
+        b.append(f'<g style="animation:rise .8s {SOFT} {dl + .1:.2f}s backwards">{"".join(g)}</g>')
+    doc.body = b
+    return doc
+
+
 def chat(t):
     Wd, Hd = 840, 306
     doc = Doc(Wd, Hd, "Let's build something beautiful",
@@ -865,7 +909,8 @@ def main():
         w("link-email.svg", link(t, "Email me", "Let's talk", "mail", False))
         w("link-resume.svg", link(t, "Resume", "View my CV", "doc", False))
         w("metrics.svg", metrics(t))
-        for key, comp, comment in (("about", "AboutMe", "// who I am"),
+        w("experience.svg", experience(t))
+        for key, comp, comment in (("about", "AboutMe", "// who I am"), ("experience", "Experience", "// where I've shipped"),
                                    ("projects", "Work", "// shipped to production"), ("stack", "Stack", "// tools I use")):
             w(f"title-{key}.svg", title(t, comp, comment))
         w("project-live.svg", project(t, "live", "EVTAAR · 2026 – NOW", "Real-time CRM & Payments",
